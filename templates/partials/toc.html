@@ -1,0 +1,14 @@
+{# The study page's left sidebar: all 66 books; books with studies open to show each
+   study sheet by number and passage. The list itself is /toc/ (toc-fragment.html), which
+   study.js puts in here. #}
+<nav class="toc" id="toc" aria-label="Books and studies" data-ko-aria-label="성경 목록과 공부">
+  <div class="toc-head">
+    <span class="toc-title"><span class="ui-en">Books of the Bible</span><span class="ui-ko">성경 목록</span></span>
+    <button type="button" class="toc-close" id="toc-close" aria-label="Hide the book list" data-ko-aria-label="목록 숨기기">×</button>
+    <input type="search" id="toc-filter" placeholder="Find a book…" aria-label="Find a book" data-ko-placeholder="책 이름 찾기…" data-ko-aria-label="책 이름 찾기" autocomplete="off">
+  </div>
+  <div class="toc-body" id="toc-body" data-src="{{ get_url(path='@/toc.md') }}">
+    <p class="toc-loading"><span class="ui-en">Loading the books…</span><span class="ui-ko">목록을 불러오는 중…</span></p>
+  </div>
+</nav>
+<div class="toc-scrim" id="toc-scrim" hidden></div>

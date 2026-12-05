@@ -1,0 +1,14 @@
+{# Expects `series` (a series section). #}
+<ol class="studies">
+  {% for p in series.pages %}
+  {% set questions = p.content | split(pat=">Question ") | length %}
+  <li data-key="{{ p.components | join(sep='/') }}" data-questions="{{ questions - 1 }}">
+    <a href="{{ p.permalink }}">
+      <span class="num">{{ p.extra.number }}</span>
+      <span class="name">{% if p.extra.title_ko %}<span class="ui-en">{{ p.title }}</span><span class="ui-ko" lang="ko">{{ p.extra.title_ko }}</span>{% else %}{{ p.title }}{% endif %}</span>
+      <span class="ref">{% if p.extra.passage and p.extra.book %}<span class="ui-en">{{ p.extra.passage }}</span><span class="ui-ko">{% set ktext = p.extra.passage %}{% set kname = p.extra.book %}{% include "partials/ko_passage.html" %}</span>{% else %}{{ p.extra.passage | default(value="") }}{% endif %}</span>
+      <span class="mark" role="img"></span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

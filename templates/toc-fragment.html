@@ -1,0 +1,43 @@
+{# The book list for the study pages' sidebar, built once as /toc/ and loaded by study.js
+   (then kept in the browser), instead of being repeated inside all 688 study pages. #}
+{% set canon = load_data(path="books.toml") %}
+{% set root = get_section(path="_index.md") %}
+    {% for testament in canon.testament %}
+    <section class="toc-testament">
+      <h3><span class="ui-en">{{ testament.name }}</span><span class="ui-ko">{{ testament.ko }}</span></h3>
+      {% for group in testament.group %}
+      <p class="toc-group"><span class="ui-en">{{ group.name }}</span><span class="ui-ko">{{ group.ko }}</span></p>
+      <ul>
+        {% for b in group.books %}
+        {% set path = b.s ~ "/_index.md" %}
+        {% if path in root.subsections %}
+        {% set bk = get_section(path=path) %}
+        <li class="toc-book has" data-find="{{ b.n | lower }} {{ b.a | lower }} {{ b.k }} {{ b.ka }}">
+          <details data-book="{{ b.s }}">
+            <summary><span class="bk"><span class="ui-en">{{ b.n }}</span><span class="ui-ko">{{ b.k }}</span></span><span class="chev" aria-hidden="true"></span></summary>
+            {% for sp in bk.subsections %}
+            {% set sr = get_section(path=sp) %}
+            <p class="toc-series"><a href="{{ sr.permalink }}">{% if sr.title == "Book Study" %}<span class="ui-en">Book Study</span><span class="ui-ko">책별 성경공부</span>{% else %}{{ sr.title }}{% endif %}</a>{% if sr.extra.year %} <span>{{ sr.extra.year }}</span>{% endif %}</p>
+            <ol>
+              {% for p in sr.pages %}
+              <li data-key="{{ p.components | join(sep='/') }}">
+                <a href="{{ p.permalink }}">
+                  <span class="n">{{ p.extra.number }}</span>
+                  <span class="psg"><span class="ui-en">{{ p.extra.passage | default(value="") | replace(from=b.n, to=b.a) }}</span><span class="ui-ko">{{ p.extra.passage | default(value="") | replace(from=b.n, to=b.ka) }}</span></span>
+                  <span class="ttl">{% if p.extra.title_ko %}<span class="ui-en">{{ p.title }}</span><span class="ui-ko" lang="ko">{{ p.extra.title_ko }}</span>{% else %}{{ p.title }}{% endif %}</span>
+                </a>
+              </li>
+              {% endfor %}
+            </ol>
+            {% endfor %}
+          </details>
+        </li>
+        {% else %}
+        <li class="toc-book none" data-find="{{ b.n | lower }} {{ b.a | lower }} {{ b.k }} {{ b.ka }}"><span class="bk" title="No studies yet" data-ko-title="아직 공부가 없습니다"><span class="ui-en">{{ b.n }}</span><span class="ui-ko">{{ b.k }}</span></span></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </section>
+    {% endfor %}
+    <p class="toc-empty" id="toc-empty" hidden><span class="ui-en">No book by that name.</span><span class="ui-ko">그런 이름의 책이 없습니다.</span></p>

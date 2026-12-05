@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found · {{ config.title }}{% endblock %}
+{% block title_ko %}페이지를 찾을 수 없습니다 · {{ config.title }}{% endblock %}
+{% block body_class %}notfound-page{% endblock %}
+
+{% block content %}
+<main class="page notfound">
+  <p class="nf-numeral" aria-hidden="true">404</p>
+  <span class="nf-fleuron" aria-hidden="true"></span>
+  <h1><span class="ui-en">This page isn't on the shelf</span><span class="ui-ko">이 페이지는 책장에 없습니다</span></h1>
+  <blockquote class="nf-verse">
+    <p class="ui-en">“Seek, and you will find; knock, and it will be opened to you.”</p>
+    <p class="ui-ko">“찾으라 그리하면 찾아낼 것이요 문을 두드리라 그리하면 너희에게 열릴 것이니”</p>
+    <cite><span class="ui-en">Matthew 7:7</span><span class="ui-ko">마태복음 7:7</span></cite>
+  </blockquote>
+  <p class="nf-text"><span class="ui-en">The link may be old, or the study may have moved. Every study is in the library, and you can search them all.</span><span class="ui-ko">링크가 오래되었거나 공부가 다른 곳으로 옮겨졌을 수 있습니다. 모든 공부는 서재에 있고, 검색으로도 찾을 수 있습니다.</span></p>
+  <p class="nf-actions">
+    <a class="nf-button" href="{{ get_url(path='/') }}"><span class="ui-en">Go to the library</span><span class="ui-ko">서재로 가기</span> →</a>
+    <a href="{{ get_url(path='/') }}#search"><span class="ui-en">Search the studies</span><span class="ui-ko">공부 검색</span></a>
+  </p>
+</main>
+{% endblock %}

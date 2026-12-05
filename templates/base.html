@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta property="og:site_name" content="{{ config.title }}: {{ config.extra.subtitle }}">
+  <meta property="og:title" content="{% if page %}{{ page.title }} · {% elif section and section.title %}{{ section.title }} · {% endif %}{{ config.title }}: {{ config.extra.subtitle }}">
+  <meta property="og:description" content="{{ config.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+  <meta name="theme-color" content="#fbf8f1">
+  <meta name="google-client-id" content="{{ config.extra.google_client_id | default(value='') }}">
+  <title>{% block title %}{{ config.title }}: {{ config.extra.subtitle }}{% endblock %}</title>
+  <meta name="title-ko" content="{% block title_ko %}{{ config.title }}: {{ config.extra.subtitle_ko }}{% endblock %}">
+  <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap">
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+  <link rel="stylesheet" href="{{ get_url(path='lang.css', cachebust=true) }}">
+  <link rel="stylesheet" href="{{ get_url(path='ui-lang.css', cachebust=true) }}">
+  <link rel="stylesheet" href="{{ get_url(path='hymn.css', cachebust=true) }}">
+  <script src="{{ get_url(path='prefs.js', cachebust=true) }}"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="topbar">
+    {% block topbar_start %}{% endblock %}
+    <a class="brand" href="{{ get_url(path='/') }}">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5C13.2 7.6 9.2 7 4 7.4v16.2c5.2-.4 9.2.2 12 2.1 2.8-1.9 6.8-2.5 12-2.1V7.4c-5.2-.4-9.2.2-12 2.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5v16.2" stroke="currentColor" stroke-width="1.6"/><path d="M16 1.5v5M13.6 3.6h4.8" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>{{ config.title }}<span class="hide-sm">:</span></span>
+      <span class="brand-sub hide-sm"><span class="ui-en">{{ config.extra.subtitle }}</span><span class="ui-ko">{{ config.extra.subtitle_ko }}</span></span>
+    </a>
+    <nav class="crumbs">{% block crumbs %}{% endblock %}</nav>
+    <div class="topbar-end">
+      <nav class="site-nav" aria-label="Site" data-ko-aria-label="사이트">
+        <a href="{{ get_url(path='/') }}" data-nav="library"><span class="ui-en">Library</span><span class="ui-ko">서재</span></a>
+        <a href="{{ get_url(path='@/about.md') }}" data-nav="about"><span class="ui-en">About</span><span class="ui-ko">소개</span></a>
+      </nav>
+      <a class="topbar-link hide-sm" href="{{ config.extra.hymnal_url }}" target="_blank" rel="noopener"><span class="ui-en">Hymnal</span><span class="ui-ko">찬송가</span> ↗</a>
+      <a class="icon-btn" href="{{ get_url(path='@/settings.md') }}" title="Settings" aria-label="Settings" data-ko-title="설정" data-ko-aria-label="설정">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </a>
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+  {% block footer %}
+  <footer class="site-foot">
+    <span class="foot-name">{{ config.title }}: <span class="ui-en">{{ config.extra.subtitle }}</span><span class="ui-ko">{{ config.extra.subtitle_ko }}</span></span>
+    <nav aria-label="More" data-ko-aria-label="더 보기">
+      <a href="{{ get_url(path='@/about.md') }}"><span class="ui-en">About</span><span class="ui-ko">소개</span></a>
+      <a href="{{ get_url(path='@/privacy.md') }}"><span class="ui-en">Privacy</span><span class="ui-ko">개인정보 처리방침</span></a>
+      <a href="{{ get_url(path='@/settings.md') }}"><span class="ui-en">Settings</span><span class="ui-ko">설정</span></a>
+      <a class="foot-gh" href="{{ config.extra.repo_url }}" target="_blank" rel="noopener" title="Open source on GitHub" data-ko-title="GitHub에 공개된 소스 코드"><svg class="gh-mark" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="ui-en">Open source</span><span class="ui-ko">오픈 소스</span></a>
+    </nav>
+  </footer>
+  {% endblock %}
+  <script src="{{ get_url(path='core.js', cachebust=true) }}"></script>
+  {% block scripts %}<script src="{{ get_url(path='site.js', cachebust=true) }}"></script>{% endblock %}
+</body>
+</html>

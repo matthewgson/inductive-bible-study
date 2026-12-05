@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block title_ko %}{% set kslug = section.components | first %}{% include "partials/ko_book.html" %} · {{ config.title }}{% endblock %}
+
+{% block crumbs %}
+<span class="sep">/</span><span><span class="ui-en">{{ section.title }}</span><span class="ui-ko">{% set kslug = section.components | first %}{% include "partials/ko_book.html" %}</span></span>
+{% endblock %}
+
+{% block content %}
+{% set canon = load_data(path="books.toml") %}
+<main class="page">
+  <header class="page-head">
+    <p class="eyebrow">
+      {% for testament in canon.testament %}{% for group in testament.group %}{% for b in group.books %}
+      {% if b.s ~ "/_index.md" == section.relative_path %}<span class="ui-en">{{ testament.name }} · {{ group.name }}</span><span class="ui-ko">{{ testament.ko }} · {{ group.ko }}</span>{% endif %}
+      {% endfor %}{% endfor %}{% endfor %}
+    </p>
+    <h1><span class="ui-en">{{ section.title }}</span><span class="ui-ko">{% set kslug = section.components | first %}{% include "partials/ko_book.html" %}</span></h1>
+  </header>
+
+  {% if section.content %}
+  <div class="intro">{{ section.content | safe }}</div>
+  {% endif %}
+
+  {% for series_path in section.subsections %}
+  {% set series = get_section(path=series_path) %}
+  {% include "partials/series_card.html" %}
+  {% endfor %}
+</main>
+{% endblock %}

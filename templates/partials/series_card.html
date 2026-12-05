@@ -1,0 +1,11 @@
+{# Expects `series` (a series section). #}
+{% set book = get_section(path=series.ancestors | last) %}
+<article class="series-card" data-series>
+  <header>
+    <p class="eyebrow"><span class="ui-en">{{ book.title }}</span><span class="ui-ko">{% set kslug = book.components | first %}{% include "partials/ko_book.html" %}</span>{% if series.extra.collection %} · {{ series.extra.collection }}{% endif %}{% if series.extra.year %} · {{ series.extra.year }}{% endif %}</p>
+    <h3><a href="{{ series.permalink }}"><span class="ui-en">{{ series.title }}</span><span class="ui-ko">{% if series.title == "Book Study" %}책별 성경공부{% else %}{{ series.title }}{% endif %}</span></a></h3>
+    <p class="count"><span class="ui-en">{{ series.pages | length }} studies</span><span class="ui-ko">공부 {{ series.pages | length }}과</span></p>
+    <div class="series-progress progress-line" hidden><span class="bar"><span></span></span><span class="label"></span></div>
+  </header>
+  {% include "partials/study_list.html" %}
+</article>

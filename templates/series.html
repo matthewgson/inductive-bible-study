@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block title_ko %}{% set book = get_section(path=section.ancestors | last) %}{% set series = section %}{% set kslug = book.components | first %}{% include "partials/ko_book.html" %} · {% if series.title == "Book Study" %}책별 성경공부{% else %}{{ series.title }}{% endif %}{% endblock %}
+
+{% block crumbs %}
+{% set book = get_section(path=section.ancestors | last) %}
+{% set series = section %}
+<span class="sep">/</span><a href="{{ book.permalink }}"><span class="ui-en">{{ book.title }}</span><span class="ui-ko">{% set kslug = book.components | first %}{% include "partials/ko_book.html" %}</span></a>
+<span class="sep">/</span><span><span class="ui-en">{{ section.title }}</span><span class="ui-ko">{% if series.title == "Book Study" %}책별 성경공부{% else %}{{ series.title }}{% endif %}</span></span>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  {% set series = section %}
+  {% set book = get_section(path=series.ancestors | last) %}
+  <header class="page-head">
+    <p class="eyebrow"><span class="ui-en">{{ book.title }}</span><span class="ui-ko">{% set kslug = book.components | first %}{% include "partials/ko_book.html" %}</span>{% if series.extra.collection %} · {{ series.extra.collection }}{% endif %}{% if series.extra.year %} · {{ series.extra.year }}{% endif %}</p>
+    <h1><span class="ui-en">{{ series.title }}</span><span class="ui-ko">{% if series.title == "Book Study" %}책별 성경공부{% else %}{{ series.title }}{% endif %}</span></h1>
+    {# Credit whoever the studies themselves credit (a study can name its own writer). #}
+    {% set default_author = series.extra.author | default(value=config.extra.materials_author) %}
+    {% set_global qs = "" %}{% set_global ms = "" %}{% set_global uncredited = 0 %}
+    {% for p in section.pages %}
+      {% if p.extra.author is defined %}{% set a = p.extra.author %}{% else %}{% set a = default_author %}{% endif %}
+      {% if not a %}{% set_global uncredited = uncredited + 1 %}{% endif %}
+      {% if a and (", " ~ a ~ ", ") not in (", " ~ qs ~ ", ") %}{% if qs %}{% set_global qs = qs ~ ", " ~ a %}{% else %}{% set_global qs = a %}{% endif %}{% endif %}
+      {% if p.extra.message or p.extra.message_ko %}
+        {% if p.extra.message_author %}{% set m = p.extra.message_author %}{% else %}{% set m = a %}{% endif %}
+        {% if m and (", " ~ m ~ ", ") not in (", " ~ ms ~ ", ") %}{% if ms %}{% set_global ms = ms ~ ", " ~ m %}{% else %}{% set_global ms = m %}{% endif %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% set editor_credit = config.extra.editor %}
+    {% if qs and qs == ms %}
+    <p class="byline"><span class="ui-en">{% if uncredited == 0 %}Studies and messages written by{% elif uncredited * 2 < section.pages | length %}Most studies and messages by{% else %}Includes studies and messages by{% endif %}</span><span class="ui-ko">{% if uncredited == 0 %}공부와 메시지:{% elif uncredited * 2 < section.pages | length %}공부와 메시지 대부분:{% else %}일부 공부와 메시지:{% endif %}</span> <span class="byline-name">{{ qs }}</span></p>
+    {% elif qs or ms or series.extra.message_credit %}
+    <p class="byline">
+      {% if qs %}<span class="ui-en">{% if uncredited == 0 %}Studies written by{% elif uncredited * 2 < section.pages | length %}Most studies by{% else %}Includes studies by{% endif %}</span><span class="ui-ko">{% if uncredited == 0 %}공부:{% elif uncredited * 2 < section.pages | length %}공부 대부분:{% else %}일부 공부:{% endif %}</span> <span class="byline-name">{{ qs }}</span>{% endif %}
+      {% if qs and (ms or series.extra.message_credit) %}<span class="dot"> · </span>{% endif %}
+      {% if series.extra.message_credit %}{{ series.extra.message_credit }}{% elif ms %}<span class="ui-en">Messages written by</span><span class="ui-ko">메시지:</span> <span class="byline-name">{{ ms }}</span>{% endif %}
+    </p>
+    {% endif %}
+    {% if editor_credit %}<p class="byline editor-byline"><span class="ui-en">Edited by</span><span class="ui-ko">편집:</span> <span class="byline-name">{{ editor_credit }}</span></p>{% endif %}
+  </header>
+  {% if section.content %}
+  <div class="intro">{{ section.content | safe }}</div>
+  {% endif %}
+  {% include "partials/study_list.html" %}
+</main>
+{% endblock %}

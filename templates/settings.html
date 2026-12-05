@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Settings · {{ config.title }}{% endblock %}
+{% block title_ko %}설정 · {{ config.title }}{% endblock %}
+{% block body_class %}settings-page{% endblock %}
+
+{% block crumbs %}<span class="sep">/</span><span><span class="ui-en">Settings</span><span class="ui-ko">설정</span></span>{% endblock %}
+
+{% block content %}
+<main class="page settings">
+  <header class="page-head">
+    <p class="eyebrow"><span class="ui-en">Make it your own</span><span class="ui-ko">나에게 맞게</span></p>
+    <h1><span class="ui-en">Settings</span><span class="ui-ko">설정</span></h1>
+    <p class="lede"><span class="ui-en">Changes apply as you make them. Sign in to keep your settings, notes and progress with you on every device.</span><span class="ui-ko">바꾸는 즉시 적용됩니다. 로그인하면 설정과 노트, 진행 상황이 모든 기기에서 함께합니다.</span></p>
+  </header>
+
+  <nav class="settings-nav" aria-label="Settings sections" data-ko-aria-label="설정 항목">
+    <a href="#language"><span class="ui-en">Language</span><span class="ui-ko">언어</span></a>
+    <a href="#account"><span class="ui-en">Account &amp; sync</span><span class="ui-ko">계정과 동기화</span></a>
+    <a href="#appearance"><span class="ui-en">Appearance</span><span class="ui-ko">모양</span></a>
+    <a href="#reading"><span class="ui-en">Reading</span><span class="ui-ko">읽기</span></a>
+    <a href="#layout"><span class="ui-en">Study page</span><span class="ui-ko">공부 화면</span></a>
+    <a href="#data"><span class="ui-en">Your data</span><span class="ui-ko">내 데이터</span></a>
+  </nav>
+
+  <section class="panel" id="language">
+    <h2><span class="ui-en">Language · 언어</span><span class="ui-ko">언어 · Language</span></h2>
+    <div class="field">
+      <label for="studyLang"><span class="ui-en">Language of the site and the studies</span><span class="ui-ko">사이트와 공부 자료의 언어</span></label>
+      <select id="studyLang" data-setting="studyLang">
+        <option value="" id="lang-auto">Automatic · 자동</option>
+        <option value="en">English</option>
+        <option value="ko">한국어 (Korean)</option>
+        <option value="both">English + 한국어 (both)</option>
+      </select>
+      <p class="hint"><span class="ui-en">Automatic shows the site in Korean to readers in Korea and in English everywhere else. In Korean, the questions, messages, menus and hymns are in Korean and the Bible pane opens in 개역개정. “Both” shows each question and message in English and then Korean.</span><span class="ui-ko">자동으로 두면 한국에서는 한국어로, 그 밖의 지역에서는 영어로 보입니다. 한국어로 보면 질문과 메시지, 메뉴, 찬송이 한국어로 나오고 성경은 개역개정으로 열립니다. “둘 다”를 고르면 질문과 메시지가 영어 다음에 한국어로 함께 나옵니다.</span></p>
+    </div>
+  </section>
+
+  <section class="panel" id="account">
+    <h2><span class="ui-en">Account &amp; sync</span><span class="ui-ko">계정과 동기화</span></h2>
+    <div id="account-panel"></div>
+  </section>
+
+  <section class="panel" id="appearance">
+    <h2><span class="ui-en">Appearance</span><span class="ui-ko">모양</span></h2>
+    <div class="field">
+      <label for="theme"><span class="ui-en">Theme</span><span class="ui-ko">테마</span></label>
+      <select id="theme" data-setting="theme"></select>
+      <p class="hint" id="theme-blurb"></p>
+    </div>
+    <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Theme" data-ko-aria-label="테마"></div>
+  </section>
+
+  <section class="panel" id="reading">
+    <h2><span class="ui-en">Reading</span><span class="ui-ko">읽기</span></h2>
+    <div class="field">
+      <label for="version"><span class="ui-en">Bible translation</span><span class="ui-ko">성경 번역본</span></label>
+      <select id="version" data-setting="version">
+        {% set first_version = config.extra.bible_versions | first %}
+        <option value="">Automatic · 자동: {{ first_version.code }} (English) / 개역개정 (한국어)</option>
+        {% for v in config.extra.bible_versions %}<option value="{{ v.code }}">{{ v.label | default(value=v.code) }} · {{ v.name }}</option>{% endfor %}
+      </select>
+      <p class="hint"><span class="ui-en">The translation the Bible pane opens in on every study. Choosing another one in the Bible pane changes this too. Like all settings, it syncs to your Google Drive when you're signed in. The Korean Bible Society's translations (개역개정, 새번역, 개역한글, 공동번역) show one chapter at a time.</span><span class="ui-ko">모든 공부에서 성경 창이 처음 여는 번역본입니다. 성경 창에서 다른 번역본을 고르면 이 설정도 바뀝니다. 다른 설정과 마찬가지로 로그인하면 Google 드라이브에 동기화됩니다. 대한성서공회 번역본(개역개정, 새번역, 개역한글, 공동번역)은 한 장씩 보입니다.</span></p>
+    </div>
+    <div class="fields two">
+      <div class="field">
+        <label for="textFont"><span class="ui-en">Text font</span><span class="ui-ko">본문 글꼴</span></label>
+        <select id="textFont" data-setting="textFont"></select>
+        <p class="hint"><span class="ui-en">For the study questions, readings and your notes. Korean text is set in Noto Serif KR.</span><span class="ui-ko">공부 질문과 해설, 내 노트에 쓰입니다. 한글은 본명조(Noto Serif KR)로 나옵니다.</span></p>
+      </div>
+      <div class="field">
+        <label for="displayFont"><span class="ui-en">Heading font</span><span class="ui-ko">제목 글꼴</span></label>
+        <select id="displayFont" data-setting="displayFont"></select>
+        <p class="hint"><span class="ui-en">For titles and headings.</span><span class="ui-ko">제목과 소제목에 쓰입니다.</span></p>
+      </div>
+    </div>
+    <div class="field range">
+      <label for="studySize"><span class="ui-en">Study text size</span><span class="ui-ko">공부 글자 크기</span> <output for="studySize"></output></label>
+      <input type="range" id="studySize" data-setting="studySize" min="14" max="28" step="1" data-unit="px">
+    </div>
+    <div class="field range">
+      <label for="noteSize"><span class="ui-en">Notes text size</span><span class="ui-ko">노트 글자 크기</span> <output for="noteSize"></output></label>
+      <input type="range" id="noteSize" data-setting="noteSize" min="13" max="24" step="1" data-unit="px">
+    </div>
+    <div class="field range">
+      <label for="leading"><span class="ui-en">Line spacing</span><span class="ui-ko">줄 간격</span> <output for="leading"></output></label>
+      <input type="range" id="leading" data-setting="leading" min="1.4" max="2.1" step="0.05" data-unit="">
+    </div>
+
+    <div class="preview" aria-label="Preview" data-ko-aria-label="미리 보기">
+      <p class="preview-label"><span class="ui-en">Preview</span><span class="ui-ko">미리 보기</span></p>
+      <div class="prose questions">
+        <h2><span class="ui-en">Question 2</span><span class="ui-ko">질문 2</span></h2>
+        <div class="lang-en" lang="en"><p>Read v. 3–4a. How did Peter view God? What has God given us? What characterizes “a living hope”?</p></div>
+        <div class="lang-ko" lang="ko"><p>3-4a절을 읽으십시오. 베드로는 하나님을 어떤 분으로 보았습니까? 하나님께서 우리에게 무엇을 주셨습니까? “산 소망”의 특징은 무엇입니까?</p></div>
+        <div class="note">
+          <label><span class="ui-en">Your notes</span><span class="ui-ko">내 노트</span></label>
+          <textarea class="ui-en" rows="2" readonly>A living hope: it has life in it. It is alive, working hope, rooted in the resurrection.</textarea>
+          <textarea class="ui-ko" rows="2" readonly lang="ko">산 소망: 생명이 있는 소망입니다. 부활에 뿌리내린, 살아 움직이는 소망입니다.</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="layout">
+    <h2><span class="ui-en">Study page</span><span class="ui-ko">공부 화면</span></h2>
+    <div class="field">
+      <span class="label" id="side-label"><span class="ui-en">Bible position</span><span class="ui-ko">성경 위치</span></span>
+      <div class="segmented" role="radiogroup" aria-labelledby="side-label">
+        <button type="button" role="radio" data-side="left">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><rect x="1" y="1" width="38" height="24" rx="3" fill="none" stroke="currentColor"/><rect x="3" y="3" width="15" height="20" rx="1.5" fill="currentColor" opacity=".35"/><path d="M22 7h14M22 11h12M22 15h14M22 19h9" stroke="currentColor"/></svg>
+          <span class="ui-en">Bible on the left</span><span class="ui-ko">성경을 왼쪽에</span>
+        </button>
+        <button type="button" role="radio" data-side="right">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><rect x="1" y="1" width="38" height="24" rx="3" fill="none" stroke="currentColor"/><rect x="22" y="3" width="15" height="20" rx="1.5" fill="currentColor" opacity=".35"/><path d="M4 7h14M4 11h12M4 15h14M4 19h9" stroke="currentColor"/></svg>
+          <span class="ui-en">Bible on the right</span><span class="ui-ko">성경을 오른쪽에</span>
+        </button>
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" id="tocOpen" data-setting="tocOpen">
+      <span><span class="ui-en">Show the list of Bible books and studies on the left of study pages.</span><span class="ui-ko">공부 화면 왼쪽에 성경 목록과 공부 목록을 보여 줍니다.</span></span>
+    </label>
+    <div class="field range">
+      <label for="bibleSize"><span class="ui-en">Bible text size</span><span class="ui-ko">성경 글자 크기</span> <output for="bibleSize"></output></label>
+      <input type="range" id="bibleSize" data-setting="bibleSize" min="70" max="180" step="5" data-unit="%">
+    </div>
+    <div class="field range">
+      <label for="bibleWidth"><span class="ui-en">Bible pane width</span><span class="ui-ko">성경 창 너비</span> <output for="bibleWidth"></output></label>
+      <input type="range" id="bibleWidth" data-setting="bibleWidth" min="25" max="70" step="1" data-unit="%">
+      <p class="hint"><span class="ui-en">You can also drag the edge of the Bible pane on a study page.</span><span class="ui-ko">공부 화면에서 성경 창의 가장자리를 끌어서 바꿀 수도 있습니다.</span></p>
+    </div>
+  </section>
+
+  <section class="panel" id="data">
+    <h2><span class="ui-en">Your data</span><span class="ui-ko">내 데이터</span></h2>
+    <p class="hint" id="data-summary"></p>
+    <div class="actions">
+      <button type="button" id="export-md"><span class="ui-en">Download all notes (Markdown)</span><span class="ui-ko">모든 노트 내려받기 (Markdown)</span></button>
+      <button type="button" id="export-json"><span class="ui-en">Download a backup (JSON)</span><span class="ui-ko">백업 내려받기 (JSON)</span></button>
+      <label class="button"><span class="ui-en">Restore a backup…</span><span class="ui-ko">백업 복원…</span><input type="file" id="import-json" accept="application/json,.json" hidden></label>
+    </div>
+    <div class="actions">
+      <button type="button" id="reset-settings"><span class="ui-en">Reset settings to defaults</span><span class="ui-ko">설정을 기본값으로</span></button>
+      <button type="button" id="clear-local" class="danger"><span class="ui-en">Remove everything from this browser…</span><span class="ui-ko">이 브라우저에서 모두 지우기…</span></button>
+    </div>
+    <p class="confirm" id="clear-confirm" hidden>
+      <span class="ui-en">This removes notes, progress and settings from this browser.</span><span class="ui-ko">이 브라우저에서 노트와 진행 상황, 설정을 지웁니다.</span>
+      <span id="clear-warning"></span>
+      <button type="button" id="clear-yes" class="danger"><span class="ui-en">Yes, remove</span><span class="ui-ko">예, 지웁니다</span></button>
+      <button type="button" id="clear-no"><span class="ui-en">Cancel</span><span class="ui-ko">취소</span></button>
+    </p>
+    <p class="hint" id="data-message" aria-live="polite"></p>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ get_url(path='settings.js', cachebust=true) }}"></script>
+{% endblock %}

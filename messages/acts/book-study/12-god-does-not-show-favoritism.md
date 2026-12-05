@@ -1,0 +1,27 @@
+---
+
+*"Then Peter began to speak: 'I now realize how true it is that God does not show favoritism but accepts from every nation the one who fears him and does what is right.'"*
+
+Through a vision repeated three times, God broke the Judaism in Peter's heart, and the Holy Spirit told him to go with the men Cornelius had sent without hesitating. Peter did not fully understand what it all meant, but he obeyed the Spirit and went to the house of Cornelius. In this way the meeting between Peter the Jew and Cornelius the Gentile took place. This was a historic meeting.
+
+## 1. A Meeting in Christ (24-33)
+
+The Jewish philosopher Martin Buber stressed the meeting between "I" and "Thou." He taught that real life happens through meeting. We came to believe in Jesus and receive eternal life because we met Christ. This meeting with Christ connects us from emptiness to a meaningful life, from despair to hope, and from destruction to eternal life. Because of this meeting our lives have become worthwhile and full of hope.
+
+A meeting in Christ is also a meeting that leaps over every barrier, a meeting in true friendship and sincere love. Between Peter and Cornelius there were many barriers: barriers of nation, social position, culture, ways of thinking and language. Because of these barriers they were people who could never meet each other. But the Holy Spirit mediated between them so that they could leap over every barrier and meet in Christ. In Christ all the barriers came down. Through the Spirit's mediation they could accept each other freely and share true friendship. Cornelius had called together his relatives and close friends and was waiting. When Peter arrived, he fell at his feet in reverence (24-25). He was a citizen of the ruling empire and a leader of the occupying power, yet he humbled himself and warmly welcomed Peter as a servant of God. And Peter made him get up, saying, "I am only a man myself" (26). They told each other how the Holy Spirit had led them (28-32). Then Cornelius said that they were all present before God, ready to listen to everything the Lord had commanded Peter to tell them (33).
+
+## 2. God Does Not Show Favoritism (34-36)
+
+Through this event Peter came to realize new truths about God and the gospel. Look at verses 34-35: "I now realize how true it is that God does not show favoritism but accepts from every nation the one who fears him and does what is right." He realized that God looks at the heart, and that God is not only the God of the Jews but also the God of the Gentiles. This seems like an ordinary truth, but it was a marvelous thing that Peter, a Jew steeped in Judaism, came to realize it.
+
+Also, in verse 36 Peter called Jesus "Lord of all," and he called the gospel "the good news of peace." He came to realize that Jesus is the Savior of all the peoples of the world, and that the gospel of Jesus Christ is the gospel that makes peace between God and man and between people. Because of sin, human beings became enemies of God. Not only that, distrust, hostility and envy arose between people, so that they hate one another and quarrel without end. The world is always tense with conflict between nations, between races, between classes and between regions, and there is no true peace. The gospel has the power to remove all such conflicts and make people one. Only in the gospel do all the barriers come down so that we can truly become one.
+
+## 3. Peter Preaches Jesus (37-43)
+
+Peter began to preach the gospel to Cornelius. First he spoke about the beautiful life of Jesus. After John preached his baptism of repentance, Jesus began in Galilee and went throughout Judea doing beautiful things. God anointed Jesus with the Holy Spirit and power. By the power of the Holy Spirit Jesus went around doing good and healing all who were groaning under the power of the devil (38). But the Jews, out of envy, killed this Jesus by hanging him on a tree, and God raised him from the dead on the third day (39-40). The risen Jesus appeared to the disciples whom God had already chosen, and made them witnesses of his resurrection (41). God appointed this Jesus as judge of the living and the dead (42). Now everyone who believes in Jesus receives forgiveness of sins through his name (43). Even Cornelius, who seemed to be the best of men, needed the forgiveness of sins.
+
+When Peter preached to the Jews, he mainly preached the message of Jesus' resurrection and of repentance. But to Cornelius, a Gentile, he told the whole content of the gospel: the beautiful life of Jesus, his death on the cross and his resurrection, the judgment, and the grace of the forgiveness of sins.
+
+## 4. The Holy Spirit Comes on the Gentiles (44-48)
+
+While Peter was still speaking these words, the Holy Spirit came on all who heard the message (44). The circumcised believers who had come with Peter were astonished that the gift of the Holy Spirit had been poured out even on the Gentiles, for they heard them speaking in tongues and praising God (45-46). Seeing this, Peter ordered that they be baptized in the name of Jesus Christ (47-48). Since God himself had given these Gentiles the same Holy Spirit, no one could keep them from being baptized and received as God's people. God does not show favoritism. In Christ, through the good news of peace, the wall between Jew and Gentile came down, and the door of the gospel was opened to the whole Gentile world.

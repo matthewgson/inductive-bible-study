@@ -1,0 +1,48 @@
+base_url = "http://127.0.0.1:1122"
+title = "INDUCTIVE"
+description = "Inductive Bible study for every book of the Bible: study questions and messages in English and Korean, with the passage beside them and room for your own notes."
+compile_sass = false
+build_search_index = true
+
+[search]
+index_format = "fuse_json"
+include_title = true
+include_content = true
+
+[extra]
+# Shown under the title: on the bookcase crown, in the top bar and in the browser tab.
+subtitle = "Bible Study"
+subtitle_ko = "귀납적 성경 공부"
+# Credited on every study, message and series page. A series can name someone else with
+# [extra] author = "..." in its _index.md, or word the message credit itself with
+# [extra] message_credit = "...".
+materials_author = "Dr. Mark Yang"
+# Shown on every study and message as "Edited by" / "편집".
+editor = "Dr. Matthew Son"
+# The site's source code (open source; linked from the footer, About and Privacy).
+repo_url = "https://github.com/matthewgson/inductive-bible-study"
+# Translations offered in the Bible pane (Bible Gateway version codes unless site says otherwise).
+# The first is the default in English; in Korean the default is 개역개정 (GAE).
+bible_versions = [
+  { code = "NKJV", name = "New King James Version" },
+  { code = "ESV", name = "English Standard Version" },
+  { code = "NIV", name = "New International Version" },
+  { code = "NASB", name = "New American Standard Bible" },
+  { code = "KJV", name = "King James Version" },
+  { code = "NLT", name = "New Living Translation" },
+  { code = "CSB", name = "Christian Standard Bible" },
+  # Korean: the Korean Bible Society's own translations, shown from bskorea.or.kr (site =
+  # "bskorea", one chapter at a time); 개역개정 is the default when the site is in Korean.
+  { code = "GAE", label = "개역개정", name = "개역개정 (New Korean Revised Version)", site = "bskorea" },
+  { code = "SAENEW", label = "새번역", name = "새번역 (New Korean Standard Version)", site = "bskorea" },
+  { code = "HAN", label = "개역한글", name = "개역한글 (Korean Revised Version)", site = "bskorea" },
+  { code = "COGNEW", label = "공동번역", name = "공동번역 개정판 (Common Translation, revised)", site = "bskorea" },
+  { code = "KLB", label = "현대인의 성경", name = "현대인의 성경 (Korean Living Bible)" },
+  { code = "KOERV", label = "쉬운성경", name = "쉬운 성경 (Korean Easy-to-Read Version)" },
+]
+hymnal_url = "https://hymnary.org/"
+# Google sign-in, so each reader's notes sync to their own Google Drive. An OAuth "Web
+# application" client ID from Google Cloud Console (APIs & Services → Credentials), with this
+# site's address under "Authorized JavaScript origins". Leave empty to keep notes in the
+# browser only. See README.md.
+google_client_id = "152837103246-khn98gv0gjm85s2ev2btm14v97f6s1rs.apps.googleusercontent.com"

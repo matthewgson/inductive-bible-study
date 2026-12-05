@@ -1,0 +1,30 @@
+/* Hymn view: clicking a study's hymn shows a video and the words in the Bible pane. */
+
+.hymn-view { display: none; }
+.bible.show-hymn .bible-bar,
+.bible.show-hymn .bible-view { display: none; }
+.bible.show-hymn .hymn-view { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+.hymn-bar { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid var(--line); font-family: var(--ui); }
+.hymn-bar button, .hymn-bar a {
+  height: 34px; padding: 0 10px; display: grid; place-items: center; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit;
+}
+.hymn-bar a { width: 34px; padding: 0; }
+.hymn-bar button:hover, .hymn-bar a:hover { border-color: var(--rubric); }
+.hymn-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-size: 1.1rem; }
+
+.hymn-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.hymn-video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.hymn-video[hidden] { display: none; }
+.hymn-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.hymn-words { padding: 18px 22px 40px; font-size: var(--study-size, 18px); }
+.hymn-credit { margin: 0 0 1em; font-size: 0.82em; opacity: 0.75; font-style: italic; }
+.hymn-text { white-space: pre-line; line-height: 1.55; }
+.hymn-note { font-size: 0.9em; opacity: 0.85; }
+/* Korean view: the 새찬송가 title is in the bar; below it the English original and its words. */
+.hymn-orig { margin: 0 0 .4em; font-family: var(--display); font-size: 1.05em; }
+.hymn-text-label { margin: 1.4em 0 .5em; font-family: var(--ui); font-size: .78em; letter-spacing: .06em; opacity: .7; }
+
+.chip.hymn-chip { cursor: pointer; }

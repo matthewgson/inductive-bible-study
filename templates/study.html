@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block title_ko %}{{ page.extra.title_ko | default(value=page.title) }} · {{ config.title }}{% endblock %}
+{% block body_class %}study{% endblock %}
+
+{% block topbar_start %}
+<button type="button" class="icon-btn toc-toggle" id="toc-toggle" aria-controls="toc" aria-expanded="true" title="Show or hide the book list (B)" data-ko-title="성경 목록 보이기/숨기기 (B)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/><path d="M5.6 8.5h2M5.6 11h2M5.6 13.5h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+</button>
+{% endblock %}
+
+{% block crumbs %}
+{% set series = get_section(path=page.ancestors | last) %}
+{% set book = get_section(path=series.ancestors | last) %}
+<span class="sep">/</span><a href="{{ book.permalink }}"><span class="ui-en">{{ book.title }}</span><span class="ui-ko">{% set kslug = book.components | first %}{% include "partials/ko_book.html" %}</span></a>
+<span class="sep">/</span><a href="{{ series.permalink }}"><span class="ui-en">{{ series.title }}</span><span class="ui-ko">{% if series.title == "Book Study" %}책별 성경공부{% else %}{{ series.title }}{% endif %}</span></a>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block content %}
+{% set passage = page.extra.passage | default(value="") %}
+{% set book = page.extra.book | default(value="") %}
+{% set key = page.components | join(sep="/") %}
+{% set all_hymns = load_data(path="hymns.toml") %}
+{% set hymns = all_hymns[key] | default(value=[]) %}
+{% set hymnal = load_data(path="hymnal.toml") %}
+{% set first_version = config.extra.bible_versions | first %}{% set version = first_version.code %}
+<div class="study-layout" id="layout">
+{% include "partials/toc.html" %}
+<div class="split" id="split">
+  {% set canon = load_data(path="books.toml") %}
+  <script type="application/json" id="bible-books">[{% for testament in canon.testament %}{% for group in testament.group %}{% for b in group.books %}{{ b | json_encode() | safe }}{% if not (loop.last and group.name == "Prophecy") %},{% endif %}{% endfor %}{% endfor %}{% endfor %}]</script>
+  <aside class="bible" aria-label="Bible" data-ko-aria-label="성경">
+    <form class="bible-bar" id="bible-form">
+      <input id="bible-ref" value="{{ passage }}" aria-label="Passage" data-ko-aria-label="성경 구절" spellcheck="false">
+      <select id="bible-version" aria-label="Translation" data-ko-aria-label="번역본">
+        {% for v in config.extra.bible_versions %}<option value="{{ v.code }}" title="{{ v.name }}"{% if v.site %} data-site="{{ v.site }}"{% endif %}>{{ v.label | default(value=v.code) }}</option>{% endfor %}
+      </select>
+      <button type="button" id="bible-swap" title="Move the Bible to the other side" data-ko-title="성경을 반대편으로 옮기기">⇄</button>
+      <a id="bible-open" title="Open in Bible Gateway" target="_blank" rel="noopener"
+         href="https://www.biblegateway.com/passage/?search={{ passage | urlencode }}&version={{ version }}">↗</a>
+    </form>
+    <div class="bible-view">
+      {# study.js fills in the address, in the reader's translation (개역개정 in Korean). #}
+      <iframe id="bible-frame" title="Bible passage" data-ko-title="성경 본문"></iframe>
+    </div>
+    <div class="hymn-view" id="hymn-view" aria-label="Hymn" data-ko-aria-label="찬송">
+      <div class="hymn-bar">
+        <button type="button" id="hymn-back" title="Back to the Bible passage" data-ko-title="성경 본문으로 돌아가기"><span class="ui-en">← Bible</span><span class="ui-ko">← 성경</span></button>
+        <span class="hymn-name" id="hymn-name"></span>
+        <a id="hymn-open" title="Open on hymnary.org" data-ko-title="hymnary.org에서 영어 원곡 보기" target="_blank" rel="noopener" href="#">↗</a>
+      </div>
+      <div class="hymn-scroll">
+        <div class="hymn-video"><iframe id="hymn-frame" title="Hymn video" data-ko-title="찬송 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="hymn-words prose" id="hymn-words"></div>
+      </div>
+    </div>
+    {% for h in hymns %}{% set hslug = h.url | split(pat="/") | last %}{% if hymnal[hslug] is defined %}{% set hy = hymnal[hslug] %}
+    <template id="hymn-{{ hslug }}" data-title="{{ hy.title }}" data-video="{{ hy.video | default(value='') }}" data-url="{{ h.url }}"{% if hy.ko_number %} data-ko-name="새찬송가 {{ hy.ko_number }}장 · {{ hy.ko_title }}" data-ko-video="{{ hy.ko_video | default(value='') }}"{% endif %}>
+      {% if hy.ko_number %}<p class="hymn-ko ui-en lang-ko" lang="ko">새찬송가 {{ hy.ko_number }}장 · {{ hy.ko_title }}</p>
+      <p class="hymn-orig ui-ko" lang="ko">원곡: <span lang="en">{{ hy.title }}</span></p>
+      <p class="hymn-note ui-ko" lang="ko">새찬송가 가사는 저작권(한국찬송가공회) 때문에 싣지 않았습니다.</p>{% endif %}
+      {% if hy.words %}<p class="hymn-credit"><span class="ui-en">Words:</span><span class="ui-ko">작사:</span> {{ hy.words | replace(from="Words: ", to="") }}</p>{% endif %}
+      {% if hy.text %}<p class="hymn-text-label ui-ko" lang="ko">영어 원문 가사</p><div class="hymn-text" lang="en">{{ hy.text | trim }}</div>{% else %}<p class="hymn-note"><span class="ui-en">The words of this hymn are still under copyright, so they are not shown here.</span><span class="ui-ko">이 찬송의 영어 원문 가사도 아직 저작권이 있어 싣지 않았습니다.</span> <a href="{{ h.url }}" target="_blank" rel="noopener"><span class="ui-en">See it on hymnary.org ↗</span><span class="ui-ko">hymnary.org에서 보기 ↗</span></a></p>{% endif %}
+    </template>
+    {% endif %}{% endfor %}
+    <div class="gutter" id="gutter" title="Drag to resize · double-click to reset" data-ko-title="끌어서 크기 조절 · 두 번 눌러 원래대로" aria-hidden="true"></div>
+  </aside>
+
+  {% set series = get_section(path=page.ancestors | last) %}
+  {% if page.extra.author is defined %}{% set author = page.extra.author %}{% else %}{% set author = series.extra.author | default(value=config.extra.materials_author) %}{% endif %}
+  <main class="study-pane" data-key="{{ key }}" data-book="{{ book }}" data-number="{{ page.extra.number }}" data-series-title="{{ series.title }}"{% if page.extra.question_map %} data-qver="{{ page.extra.questions_version | default(value=2) }}" data-qmap="{{ page.extra.question_map | json_encode() }}"{% endif %}>
+    <header class="study-head">
+      <p class="eyebrow"><span class="ui-en">{{ series.title }} · Study {{ page.extra.number }}</span><span class="ui-ko">{% if series.title == "Book Study" %}책별 성경공부{% else %}{{ series.title }}{% endif %} · 제{{ page.extra.number }}과</span></p>
+      <h1>{% if page.extra.title_ko %}<span class="lang-en">{{ page.title }}</span><span class="lang-ko" lang="ko">{{ page.extra.title_ko }}</span>{% else %}{{ page.title }}{% endif %}</h1>
+      <p class="meta">
+        {% if passage %}<a class="ref" href="#" data-ref="{{ passage }}"><span class="ui-en">{{ passage }}</span><span class="ui-ko">{% set ktext = passage %}{% set kname = book %}{% include "partials/ko_passage.html" %}</span></a>{% endif %}
+        {% if page.extra.key_verse %}<span class="dot">·</span> <span class="ui-en">Key verse</span><span class="ui-ko">요절</span>
+          <a class="ref" href="#" data-ref="{{ book }} {{ page.extra.key_verse }}">{{ page.extra.key_verse }}</a>{% endif %}
+      </p>
+      {% if author or config.extra.editor %}<p class="byline">{% if author %}<span class="ui-en">Written by</span><span class="ui-ko">작성:</span> <span class="byline-name">{{ author }}</span>{% endif %}{% if config.extra.editor %}{% if author %}<span class="dot"> · </span>{% endif %}<span class="ui-en">Edited by</span><span class="ui-ko">편집:</span> <span class="byline-name">{{ config.extra.editor }}</span>{% endif %}</p>{% endif %}
+      {% if hymns %}
+      <p class="hymns">
+        <span class="label"><span class="ui-en">{% if hymns | length == 1 %}Hymn{% else %}Hymns{% endif %}</span><span class="ui-ko">찬송</span></span>
+        {% for h in hymns %}{% set hslug = h.url | split(pat="/") | last %}{% if hymnal[hslug] is defined %}{% set hy = hymnal[hslug] %}<a class="chip hymn-chip" href="{{ h.url }}" data-hymn="{{ hslug }}" title="Play and sing along" data-ko-title="듣고 함께 부르기">♪ {% if hy.ko_number %}<span class="ui-en">{{ h.title }}<span class="lang-ko" lang="ko"> · 새찬송가 {{ hy.ko_number }}장</span></span><span class="ui-ko" lang="ko">새찬송가 {{ hy.ko_number }}장 · {{ hy.ko_title }}</span>{% else %}{{ h.title }}{% endif %}</a>{% else %}<a class="chip" href="{{ h.url }}" target="_blank" rel="noopener">{{ h.title }} ↗</a>{% endif %}{% endfor %}
+      </p>
+      {% endif %}
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="questions" aria-selected="true"><span class="ui-en">Questions</span><span class="ui-ko">질문</span></button>
+        {% if page.extra.study_read %}<button role="tab" data-tab="read" aria-selected="false"><span class="ui-en">Study read</span><span class="ui-ko">해설</span></button>{% endif %}
+        {% if page.extra.message or page.extra.message_ko %}<button role="tab" data-tab="message" aria-selected="false"><span class="ui-en">Message</span><span class="ui-ko">메시지</span></button>{% endif %}
+        <span class="tab-tools">
+          <button type="button" id="export-notes" title="Download your notes as Markdown" data-ko-title="내 노트를 Markdown 파일로 내려받기"><span class="ui-en">Export</span><span class="ui-ko">내보내기</span></button>
+          <button type="button" id="quick-btn" class="aa" title="Text size and theme" data-ko-title="글자 크기와 테마" aria-expanded="false" aria-controls="quick">A<small>a</small></button>
+        </span>
+        <div class="quick" id="quick" hidden>
+          <div class="quick-row"><span><span class="ui-en">Bible text</span><span class="ui-ko">성경 본문</span></span><button type="button" data-k="bibleSize" data-d="-1" aria-label="Smaller Bible text" data-ko-aria-label="성경 글자 작게">A−</button><output data-k="bibleSize"></output><button type="button" data-k="bibleSize" data-d="1" aria-label="Larger Bible text" data-ko-aria-label="성경 글자 크게">A+</button></div>
+          <div class="quick-row"><span><span class="ui-en">Study text</span><span class="ui-ko">공부 본문</span></span><button type="button" data-k="studySize" data-d="-1" aria-label="Smaller study text" data-ko-aria-label="공부 글자 작게">A−</button><output data-k="studySize"></output><button type="button" data-k="studySize" data-d="1" aria-label="Larger study text" data-ko-aria-label="공부 글자 크게">A+</button></div>
+          <div class="quick-row"><span><span class="ui-en">Your notes</span><span class="ui-ko">내 노트</span></span><button type="button" data-k="noteSize" data-d="-1" aria-label="Smaller notes text" data-ko-aria-label="노트 글자 작게">A−</button><output data-k="noteSize"></output><button type="button" data-k="noteSize" data-d="1" aria-label="Larger notes text" data-ko-aria-label="노트 글자 크게">A+</button></div>
+          <label class="quick-row"><span><span class="ui-en">Theme</span><span class="ui-ko">테마</span></span><select data-k="theme"></select></label>
+          <a class="quick-more" href="{{ get_url(path='@/settings.md') }}"><span class="ui-en">All settings</span><span class="ui-ko">모든 설정</span> →</a>
+        </div>
+      </div>
+      <p class="study-progress progress-line" id="study-progress"></p>
+    </header>
+
+    <article class="prose questions" id="tab-questions">
+      {{ page.content | safe }}
+    </article>
+    {% if page.extra.study_read %}
+    <article class="prose" id="tab-read" hidden>
+      {{ load_data(path=page.extra.study_read, format="plain") | markdown | safe }}
+    </article>
+    {% endif %}
+    {% if page.extra.message or page.extra.message_ko %}
+    <article class="prose message" id="tab-message" hidden>
+      {% if page.extra.message_author %}{% set mby = page.extra.message_author %}{% else %}{% set mby = author %}{% endif %}
+      {% if mby or series.extra.message_credit or config.extra.editor %}<p class="byline message-byline">{% if mby %}<span class="ui-en">Message written by</span><span class="ui-ko">메시지:</span> <span class="byline-name">{{ mby }}</span>{% elif series.extra.message_credit %}{{ series.extra.message_credit }}{% endif %}{% if config.extra.editor %}{% if mby or series.extra.message_credit %}<span class="dot"> · </span>{% endif %}<span class="ui-en">Edited by</span><span class="ui-ko">편집:</span> <span class="byline-name">{{ config.extra.editor }}</span>{% endif %}</p>{% endif %}
+      {% if page.extra.message and page.extra.message_ko %}
+      <div class="lang-en" lang="en">{{ load_data(path=page.extra.message, format="plain") | markdown | safe }}</div>
+      <div class="lang-ko" lang="ko">{{ load_data(path=page.extra.message_ko, format="plain") | markdown | safe }}</div>
+      {% else %}
+      {{ load_data(path=page.extra.message | default(value=page.extra.message_ko), format="plain") | markdown | safe }}
+      {% endif %}
+    </article>
+    {% endif %}
+
+    <div class="finish">
+      <button type="button" id="done" class="done-btn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <span>Mark this study complete</span>
+      </button>
+    </div>
+
+    <nav class="pager">
+      {% if page.lower %}<a href="{{ page.lower.permalink }}">← <span class="ui-en">{{ page.lower.title }}</span><span class="ui-ko">{{ page.lower.extra.title_ko | default(value=page.lower.title) }}</span></a>{% else %}<span></span>{% endif %}
+      {% if page.higher %}<a href="{{ page.higher.permalink }}"><span class="ui-en">{{ page.higher.title }}</span><span class="ui-ko">{{ page.higher.extra.title_ko | default(value=page.higher.title) }}</span> →</a>{% endif %}
+    </nav>
+  </main>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ get_url(path='study.js', cachebust=true) }}"></script>
+{% endblock %}

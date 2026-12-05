@@ -1,0 +1,138 @@
+# The 66 books in canonical order, for the bookshelf on the home page.
+# n = name, a = abbreviation, k / ka = Korean name and abbreviation (개역개정), kc = the book's
+# code on bskorea.or.kr (the 개역개정 Bible pane), s = folder name under content/ (a book lights up once that
+# folder exists), c = chapters (sets how thick the book is on the shelf).
+
+[[testament]]
+name = "Old Testament"
+ko = "구약"
+
+[[testament.group]]
+name = "Law"
+ko = "율법서"
+books = [
+  { n = "Genesis", a = "Gen", s = "genesis", c = 50, k = "창세기", ka = "창", kc = "gen" },
+  { n = "Exodus", a = "Exod", s = "exodus", c = 40, k = "출애굽기", ka = "출", kc = "exo" },
+  { n = "Leviticus", a = "Lev", s = "leviticus", c = 27, k = "레위기", ka = "레", kc = "lev" },
+  { n = "Numbers", a = "Num", s = "numbers", c = 36, k = "민수기", ka = "민", kc = "num" },
+  { n = "Deuteronomy", a = "Deut", s = "deuteronomy", c = 34, k = "신명기", ka = "신", kc = "deu" },
+]
+
+[[testament.group]]
+name = "History"
+ko = "역사서"
+books = [
+  { n = "Joshua", a = "Josh", s = "joshua", c = 24, k = "여호수아", ka = "수", kc = "jos" },
+  { n = "Judges", a = "Judg", s = "judges", c = 21, k = "사사기", ka = "삿", kc = "jdg" },
+  { n = "Ruth", a = "Ruth", s = "ruth", c = 4, k = "룻기", ka = "룻", kc = "rut" },
+  { n = "1 Samuel", a = "1 Sam", s = "1-samuel", c = 31, k = "사무엘상", ka = "삼상", kc = "1sa" },
+  { n = "2 Samuel", a = "2 Sam", s = "2-samuel", c = 24, k = "사무엘하", ka = "삼하", kc = "2sa" },
+  { n = "1 Kings", a = "1 Kgs", s = "1-kings", c = 22, k = "열왕기상", ka = "왕상", kc = "1ki" },
+  { n = "2 Kings", a = "2 Kgs", s = "2-kings", c = 25, k = "열왕기하", ka = "왕하", kc = "2ki" },
+  { n = "1 Chronicles", a = "1 Chr", s = "1-chronicles", c = 29, k = "역대상", ka = "대상", kc = "1ch" },
+  { n = "2 Chronicles", a = "2 Chr", s = "2-chronicles", c = 36, k = "역대하", ka = "대하", kc = "2ch" },
+  { n = "Ezra", a = "Ezra", s = "ezra", c = 10, k = "에스라", ka = "스", kc = "ezr" },
+  { n = "Nehemiah", a = "Neh", s = "nehemiah", c = 13, k = "느헤미야", ka = "느", kc = "neh" },
+  { n = "Esther", a = "Esth", s = "esther", c = 10, k = "에스더", ka = "에", kc = "est" },
+]
+
+[[testament.group]]
+name = "Wisdom"
+ko = "시가서"
+books = [
+  { n = "Job", a = "Job", s = "job", c = 42, k = "욥기", ka = "욥", kc = "job" },
+  { n = "Psalms", a = "Ps", s = "psalms", c = 150, k = "시편", ka = "시", kc = "psa" },
+  { n = "Proverbs", a = "Prov", s = "proverbs", c = 31, k = "잠언", ka = "잠", kc = "pro" },
+  { n = "Ecclesiastes", a = "Eccl", s = "ecclesiastes", c = 12, k = "전도서", ka = "전", kc = "ecc" },
+  { n = "Song of Songs", a = "Song", s = "song-of-songs", c = 8, k = "아가", ka = "아", kc = "sng" },
+]
+
+[[testament.group]]
+name = "Major Prophets"
+ko = "대선지서"
+books = [
+  { n = "Isaiah", a = "Isa", s = "isaiah", c = 66, k = "이사야", ka = "사", kc = "isa" },
+  { n = "Jeremiah", a = "Jer", s = "jeremiah", c = 52, k = "예레미야", ka = "렘", kc = "jer" },
+  { n = "Lamentations", a = "Lam", s = "lamentations", c = 5, k = "예레미야애가", ka = "애", kc = "lam" },
+  { n = "Ezekiel", a = "Ezek", s = "ezekiel", c = 48, k = "에스겔", ka = "겔", kc = "ezk" },
+  { n = "Daniel", a = "Dan", s = "daniel", c = 12, k = "다니엘", ka = "단", kc = "dan" },
+]
+
+[[testament.group]]
+name = "Minor Prophets"
+ko = "소선지서"
+books = [
+  { n = "Hosea", a = "Hos", s = "hosea", c = 14, k = "호세아", ka = "호", kc = "hos" },
+  { n = "Joel", a = "Joel", s = "joel", c = 3, k = "요엘", ka = "욜", kc = "jol" },
+  { n = "Amos", a = "Amos", s = "amos", c = 9, k = "아모스", ka = "암", kc = "amo" },
+  { n = "Obadiah", a = "Obad", s = "obadiah", c = 1, k = "오바댜", ka = "옵", kc = "oba" },
+  { n = "Jonah", a = "Jonah", s = "jonah", c = 4, k = "요나", ka = "욘", kc = "jnh" },
+  { n = "Micah", a = "Mic", s = "micah", c = 7, k = "미가", ka = "미", kc = "mic" },
+  { n = "Nahum", a = "Nah", s = "nahum", c = 3, k = "나훔", ka = "나", kc = "nam" },
+  { n = "Habakkuk", a = "Hab", s = "habakkuk", c = 3, k = "하박국", ka = "합", kc = "hab" },
+  { n = "Zephaniah", a = "Zeph", s = "zephaniah", c = 3, k = "스바냐", ka = "습", kc = "zep" },
+  { n = "Haggai", a = "Hag", s = "haggai", c = 2, k = "학개", ka = "학", kc = "hag" },
+  { n = "Zechariah", a = "Zech", s = "zechariah", c = 14, k = "스가랴", ka = "슥", kc = "zec" },
+  { n = "Malachi", a = "Mal", s = "malachi", c = 4, k = "말라기", ka = "말", kc = "mal" },
+]
+
+[[testament]]
+name = "New Testament"
+ko = "신약"
+
+[[testament.group]]
+name = "Gospels"
+ko = "복음서"
+books = [
+  { n = "Matthew", a = "Matt", s = "matthew", c = 28, k = "마태복음", ka = "마", kc = "mat" },
+  { n = "Mark", a = "Mark", s = "mark", c = 16, k = "마가복음", ka = "막", kc = "mrk" },
+  { n = "Luke", a = "Luke", s = "luke", c = 24, k = "누가복음", ka = "눅", kc = "luk" },
+  { n = "John", a = "John", s = "john", c = 21, k = "요한복음", ka = "요", kc = "jhn" },
+]
+
+[[testament.group]]
+name = "History"
+ko = "역사서"
+books = [
+  { n = "Acts", a = "Acts", s = "acts", c = 28, k = "사도행전", ka = "행", kc = "act" },
+]
+
+[[testament.group]]
+name = "Paul's Letters"
+ko = "바울 서신"
+books = [
+  { n = "Romans", a = "Rom", s = "romans", c = 16, k = "로마서", ka = "롬", kc = "rom" },
+  { n = "1 Corinthians", a = "1 Cor", s = "1-corinthians", c = 16, k = "고린도전서", ka = "고전", kc = "1co" },
+  { n = "2 Corinthians", a = "2 Cor", s = "2-corinthians", c = 13, k = "고린도후서", ka = "고후", kc = "2co" },
+  { n = "Galatians", a = "Gal", s = "galatians", c = 6, k = "갈라디아서", ka = "갈", kc = "gal" },
+  { n = "Ephesians", a = "Eph", s = "ephesians", c = 6, k = "에베소서", ka = "엡", kc = "eph" },
+  { n = "Philippians", a = "Phil", s = "philippians", c = 4, k = "빌립보서", ka = "빌", kc = "php" },
+  { n = "Colossians", a = "Col", s = "colossians", c = 4, k = "골로새서", ka = "골", kc = "col" },
+  { n = "1 Thessalonians", a = "1 Thess", s = "1-thessalonians", c = 5, k = "데살로니가전서", ka = "살전", kc = "1th" },
+  { n = "2 Thessalonians", a = "2 Thess", s = "2-thessalonians", c = 3, k = "데살로니가후서", ka = "살후", kc = "2th" },
+  { n = "1 Timothy", a = "1 Tim", s = "1-timothy", c = 6, k = "디모데전서", ka = "딤전", kc = "1ti" },
+  { n = "2 Timothy", a = "2 Tim", s = "2-timothy", c = 4, k = "디모데후서", ka = "딤후", kc = "2ti" },
+  { n = "Titus", a = "Titus", s = "titus", c = 3, k = "디도서", ka = "딛", kc = "tit" },
+  { n = "Philemon", a = "Phlm", s = "philemon", c = 1, k = "빌레몬서", ka = "몬", kc = "phm" },
+]
+
+[[testament.group]]
+name = "General Letters"
+ko = "일반 서신"
+books = [
+  { n = "Hebrews", a = "Heb", s = "hebrews", c = 13, k = "히브리서", ka = "히", kc = "heb" },
+  { n = "James", a = "Jas", s = "james", c = 5, k = "야고보서", ka = "약", kc = "jas" },
+  { n = "1 Peter", a = "1 Pet", s = "1-peter", c = 5, k = "베드로전서", ka = "벧전", kc = "1pe" },
+  { n = "2 Peter", a = "2 Pet", s = "2-peter", c = 3, k = "베드로후서", ka = "벧후", kc = "2pe" },
+  { n = "1 John", a = "1 John", s = "1-john", c = 5, k = "요한1서", ka = "요일", kc = "1jn" },
+  { n = "2 John", a = "2 John", s = "2-john", c = 1, k = "요한2서", ka = "요이", kc = "2jn" },
+  { n = "3 John", a = "3 John", s = "3-john", c = 1, k = "요한3서", ka = "요삼", kc = "3jn" },
+  { n = "Jude", a = "Jude", s = "jude", c = 1, k = "유다서", ka = "유", kc = "jud" },
+]
+
+[[testament.group]]
+name = "Prophecy"
+ko = "예언서"
+books = [
+  { n = "Revelation", a = "Rev", s = "revelation", c = 22, k = "요한계시록", ka = "계", kc = "rev" },
+]

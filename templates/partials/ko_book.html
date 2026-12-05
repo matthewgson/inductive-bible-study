@@ -1,0 +1,1 @@
+{% set canon = load_data(path="books.toml") %}{% for testament in canon.testament %}{% for group in testament.group %}{% for b in group.books %}{% if b.s == kslug | default(value="-") or b.n == kname | default(value="-") %}{{ b.k }}{% endif %}{% endfor %}{% endfor %}{% endfor %}

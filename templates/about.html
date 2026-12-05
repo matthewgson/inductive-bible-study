@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}About · {{ config.title }}{% endblock %}
+{% block title_ko %}소개 · {{ config.title }}{% endblock %}
+{% block body_class %}about-page{% endblock %}
+{% block crumbs %}<span class="sep">/</span><span><span class="ui-en">About</span><span class="ui-ko">소개</span></span>{% endblock %}
+
+{% block content %}
+<main class="page about">
+  <header class="page-head">
+    <p class="eyebrow"><span class="ui-en">About</span><span class="ui-ko">소개</span></p>
+    <h1>{{ config.title }} <span class="h1-sub"><span class="ui-en">{{ config.extra.subtitle }}</span><span class="ui-ko">{{ config.extra.subtitle_ko }}</span></span></h1>
+  </header>
+
+  <div class="intro"><div class="ui-en">{{ page.content | safe }}</div><div class="ui-ko" lang="ko">{{ page.extra.intro_ko | markdown | safe }}</div></div>
+
+  <section class="block">
+    <h2 class="block-title"><span class="ui-en">The inductive method</span><span class="ui-ko">귀납적 성경공부 방법</span></h2>
+    <div class="method">
+      <div class="step">
+        <span class="numeral">I</span>
+        <h3><span class="ui-en">Observe</span><span class="ui-ko">관찰</span></h3>
+        <p class="ask"><span class="ui-en">What does the passage say?</span><span class="ui-ko">본문은 무엇을 말합니까?</span></p>
+        <p><span class="ui-en">Read slowly. Notice who, what, where and when; repeated words, contrasts, commands and promises.</span><span class="ui-ko">천천히 읽으십시오. 누가, 무엇을, 어디서, 언제 했는지, 반복되는 말과 대조, 명령과 약속을 살펴보십시오.</span></p>
+      </div>
+      <div class="step">
+        <span class="numeral">II</span>
+        <h3><span class="ui-en">Interpret</span><span class="ui-ko">해석</span></h3>
+        <p class="ask"><span class="ui-en">What does it mean?</span><span class="ui-ko">무슨 뜻입니까?</span></p>
+        <p><span class="ui-en">Let Scripture explain Scripture. Weigh the context, the author's purpose and the cross-references.</span><span class="ui-ko">성경으로 성경을 풀어 보십시오. 문맥과 저자의 의도, 관련 구절을 헤아리십시오.</span></p>
+      </div>
+      <div class="step">
+        <span class="numeral">III</span>
+        <h3><span class="ui-en">Apply</span><span class="ui-ko">적용</span></h3>
+        <p class="ask"><span class="ui-en">How should I respond?</span><span class="ui-ko">나는 어떻게 응답해야 합니까?</span></p>
+        <p><span class="ui-en">Bring it home in faith and obedience: what to believe, what to change, what to pray.</span><span class="ui-ko">믿음과 순종으로 삶에 가져오십시오. 무엇을 믿고, 무엇을 바꾸고, 무엇을 기도할지 생각하십시오.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title"><span class="ui-en">Authors</span><span class="ui-ko">만든 사람들</span></h2>
+    <div class="authors">
+      {% for a in page.extra.authors %}
+      <article class="author">
+        {% if a.photo %}
+        <img class="portrait" src="{{ get_url(path=a.photo) }}" alt="{{ a.name }}">
+        {% else %}
+        <span class="portrait monogram" aria-hidden="true">{% for w in a.name | replace(from="Dr. ", to="") | replace(from="Msn. ", to="") | split(pat=" ") %}{% if loop.first or loop.last %}{{ w | truncate(length=1, end="") }}{% endif %}{% endfor %}</span>
+        {% endif %}
+        <div class="author-text">
+          <p class="role">{% if a.role_ko %}<span class="ui-en">{{ a.role }}</span><span class="ui-ko">{{ a.role_ko }}</span>{% else %}{{ a.role }}{% endif %}</p>
+          <h3>{{ a.name }}</h3>
+          {% if a.affiliation %}<p class="affil">{% if a.affiliation_ko %}<span class="ui-en">{{ a.affiliation }}</span><span class="ui-ko">{{ a.affiliation_ko }}</span>{% else %}{{ a.affiliation }}{% endif %}</p>{% endif %}
+          {% if a.bio %}
+          <div class="bio">{{ a.bio | markdown | safe }}</div>
+          {% else %}
+          <p class="bio placeholder"><span class="ui-en">A short biography will appear here.</span><span class="ui-ko">간단한 소개가 여기에 들어갑니다.</span></p>
+          {% endif %}
+          {% if a.links %}
+          <p class="links">{% for l in a.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>{% endfor %}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="block credits">
+    <h2 class="block-title"><span class="ui-en">Credits</span><span class="ui-ko">출처</span></h2>
+    <div class="ui-ko" lang="ko">
+    <p>공부 질문과 메시지의 대부분은 <a href="https://ubf.org/" target="_blank" rel="noopener">대학생성경읽기선교회</a>(UBF)에서 나온 것으로,
+      Mark Yang 박사가 모으고 정리했으며, Matthew Son 박사가 편집했습니다. 원자료에 작성자가 밝혀져 있으면 공부와 메시지마다 그 이름을 적었습니다.
+      UBF는 1961년 한국 광주에서 한국 장로교 목사인 이창우(Samuel Lee)와 미국 남장로교 선교사 배사라(Sarah Barry)가
+      시작한 국제 복음주의 캠퍼스 선교 단체입니다. 스스로를 초교파 단체로 소개하지만, 그 뿌리와 신학은 장로교·개혁주의 전통에
+      있습니다. 북미 본부는 시카고에 있습니다.</p>
+    <p>찬송은 <a href="https://hymnary.org/" target="_blank" rel="noopener">Hymnary.org</a>와 새찬송가 장 번호로 안내합니다.
+      보여 주는 영어 가사는 저작권이 만료된 것이며, 새찬송가 한국어 가사는 저작권 때문에 싣지 않습니다. 영상은 각 YouTube 채널의 것입니다.</p>
+    <p>성경 창의 개역개정·새번역·개역한글·공동번역은 <a href="https://www.bskorea.or.kr/" target="_blank" rel="noopener">대한성서공회</a>
+      사이트에서, 그 밖의 번역본은 <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a>에서 보여 줍니다.
+      성경전서 개역개정판 © 대한성서공회 1998. 영어 공부 자료의 인용은 New King James Version®(© 1982 Thomas Nelson)에서
+      가져왔습니다. 글꼴은 EB Garamond, Literata, 본명조(Noto Serif KR)입니다.</p>
+    </div>
+    <div class="ui-en">
+    <p>Most of the study questions and messages come from <a href="https://ubf.org/" target="_blank" rel="noopener">University Bible Fellowship</a> (UBF),
+      gathered and organized by Dr. Mark Yang and edited by Dr. Matthew Son; each study and message names its writer where the source does.
+      UBF is an international evangelical campus ministry that began in Gwangju, Korea, in 1961 with Samuel Lee,
+      a Korean Presbyterian pastor, and Sarah Barry, a missionary of the Southern Presbyterian Church (USA).
+      It describes itself as non-denominational, though its roots and theology are Presbyterian and Reformed;
+      in North America it is based in Chicago.</p>
+    <p>Hymns link to <a href="https://hymnary.org/" target="_blank" rel="noopener">Hymnary.org</a>; the words shown are in the public domain,
+      and the videos belong to their YouTube channels.</p>
+    <p>Scripture in the Bible pane is shown from <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a>;
+      quotations in the studies are from the New King James Version®, copyright © 1982 by Thomas Nelson, used by permission.
+      Korean translations (개역개정, 새번역, 개역한글, 공동번역) are shown from the
+      <a href="https://www.bskorea.or.kr/" target="_blank" rel="noopener">Korean Bible Society</a>; 개역개정 © Korean Bible Society 1998.
+      Type is set in EB Garamond, Literata and Noto Serif KR.</p>
+    </div>
+  </section>
+
+  <section class="block credits open-source">
+    <h2 class="block-title"><span class="ui-en">Open source</span><span class="ui-ko">오픈 소스</span></h2>
+    <div class="ui-en">
+    <p>For full transparency, this whole site is public on
+      <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener">GitHub</a>: the code, the study text
+      as it is shown here, and every change made to it. Anyone can read exactly how the site works, including how it
+      handles sign-in and your notes (see the <a href="{{ get_url(path='@/privacy.md') }}">Privacy</a> page),
+      report a mistake, or suggest a correction.</p>
+    <p>The site's code is free to reuse under the MIT License. The study questions and messages are not covered by
+      that license: they remain the work of their writers and are shared here, with credit, for personal and group
+      Bible study.</p>
+    </div>
+    <div class="ui-ko" lang="ko">
+    <p>투명하게 운영하기 위해 이 사이트 전체를 <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener">GitHub</a>에
+      공개합니다. 코드, 여기에 보이는 그대로의 공부 본문, 그리고 지금까지의 모든 수정 내역을 누구나 볼 수 있습니다.
+      로그인과 노트를 어떻게 다루는지도 직접 확인할 수 있으며(<a href="{{ get_url(path='@/privacy.md') }}">개인정보 처리방침</a> 참고),
+      오류를 알리거나 수정을 제안할 수 있습니다.</p>
+    <p>사이트의 코드는 MIT 라이선스로 자유롭게 다시 쓸 수 있습니다. 공부 질문과 메시지는 이 라이선스에 포함되지 않으며,
+      각 작성자의 글로서 출처를 밝혀 개인과 소그룹 성경공부를 위해 나눕니다.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

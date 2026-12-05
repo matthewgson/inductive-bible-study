@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy · {{ config.title }}{% endblock %}
+{% block title_ko %}개인정보 처리방침 · {{ config.title }}{% endblock %}
+{% block crumbs %}<span class="sep">/</span><span><span class="ui-en">Privacy</span><span class="ui-ko">개인정보</span></span>{% endblock %}
+
+{% block content %}
+<main class="page privacy">
+  <header class="page-head">
+    <p class="eyebrow"><span class="ui-en">Privacy policy</span><span class="ui-ko">개인정보 처리방침</span></p>
+    <h1><span class="ui-en">Your notes are yours</span><span class="ui-ko">내 노트는 나의 것입니다</span></h1>
+    <p class="lede"><span class="ui-en">Last updated December 5, 2026.</span><span class="ui-ko">최종 수정: 2026년 12월 5일</span></p>
+  </header>
+
+  <div class="prose ui-en" lang="en">
+    <h2>What this site keeps</h2>
+    <p>Nothing about you on a server. {{ config.title }} is a set of static pages: there is no account database,
+      no analytics, no advertising and no tracking cookies.</p>
+
+    <h2>Your notes, progress and settings</h2>
+    <p>What you write under the questions, which studies you have finished, and your settings are saved in
+      your own browser (its local storage), so they stay on your device.</p>
+    <p>If you choose to sign in with Google, the same data is also saved to a file in an
+      <strong>Inductive Notes</strong> folder in <em>your</em> Google Drive, so it follows you to other devices.
+      The site asks Google only for the <code>drive.file</code> permission, which lets it see and change the files
+      it creates and nothing else in your Drive. It reads your name, email address and profile picture from
+      Google only to show who is signed in, in this browser. Your Google data is never sent to us or to anyone
+      else, never sold, and never used for advertising.</p>
+    <p>The sign-in token stays in your browser and expires on its own. Signing in is optional; without it,
+      everything works and stays in this browser.</p>
+
+    <h2>Other services the pages use</h2>
+    <p>Some parts of a page come from other sites, which receive the usual information any web request carries
+      (such as your IP address) under their own privacy policies:</p>
+    <ul>
+      <li>Bible text: <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a> and the
+        <a href="https://www.bskorea.or.kr/" target="_blank" rel="noopener">Korean Bible Society</a></li>
+      <li>Hymn videos: YouTube, in its privacy-enhanced mode (youtube-nocookie.com)</li>
+      <li>Fonts: Google Fonts</li>
+      <li>Sign-in and saving to Drive: Google</li>
+    </ul>
+
+    <h2>You can check this</h2>
+    <p>The site is open source: its complete code is public on
+      <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener">GitHub</a>, so anyone can confirm that it
+      does what this page says. Sign-in and saving to Drive are in <code>static/core.js</code>, and the published
+      site is built directly from that repository.</p>
+
+    <h2>Removing your data</h2>
+    <ul>
+      <li>In this browser: Settings › Your data › “Remove everything from this browser”.</li>
+      <li>In Google Drive: delete the <strong>Inductive Notes</strong> folder.</li>
+      <li>To withdraw the site's access to your Drive: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account › Third-party connections</a>.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p>See the <a href="{{ get_url(path='@/about.md') }}">About page</a>{% if config.extra.contact_email %}, or write to
+      <a href="mailto:{{ config.extra.contact_email }}">{{ config.extra.contact_email }}</a>{% endif %}.</p>
+  </div>
+
+  <div class="prose ui-ko" lang="ko">
+    <h2>이 사이트가 보관하는 것</h2>
+    <p>서버에는 여러분에 관한 어떤 정보도 보관하지 않습니다. {{ config.title }}는 정적인 웹페이지로만 이루어져 있으며,
+      회원 데이터베이스, 방문 분석, 광고, 추적용 쿠키가 없습니다.</p>
+
+    <h2>노트, 진행 상황, 설정</h2>
+    <p>질문 아래에 쓴 노트, 마친 공부, 설정은 여러분의 브라우저(로컬 저장소)에 저장되어 기기 안에 머뭅니다.</p>
+    <p>Google로 로그인하면, 같은 내용이 <em>여러분의</em> Google 드라이브에 있는 <strong>Inductive Notes</strong> 폴더의
+      파일에도 저장되어 다른 기기에서도 이어서 볼 수 있습니다. 이 사이트는 Google에 <code>drive.file</code> 권한만 요청합니다.
+      이 권한으로는 사이트가 직접 만든 파일만 보고 고칠 수 있고, 드라이브의 다른 파일은 볼 수 없습니다. 이름, 이메일 주소,
+      프로필 사진은 이 브라우저에서 로그인한 사람을 보여 주는 데에만 씁니다. Google 계정의 정보는 저희나 다른 누구에게도
+      보내지 않으며, 판매하거나 광고에 쓰지 않습니다.</p>
+    <p>로그인 토큰은 브라우저에만 있고 저절로 만료됩니다. 로그인은 선택이며, 로그인하지 않아도 모든 기능을 쓸 수 있고
+      내용은 이 브라우저에 저장됩니다.</p>
+
+    <h2>페이지가 사용하는 다른 서비스</h2>
+    <p>페이지의 일부는 다른 사이트에서 불러오며, 이 사이트들은 일반적인 웹 요청 정보(IP 주소 등)를 각자의 개인정보
+      처리방침에 따라 받습니다.</p>
+    <ul>
+      <li>성경 본문: <a href="https://www.bskorea.or.kr/" target="_blank" rel="noopener">대한성서공회</a>,
+        <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a></li>
+      <li>찬송 영상: YouTube (개인정보 보호 모드, youtube-nocookie.com)</li>
+      <li>글꼴: Google Fonts</li>
+      <li>로그인과 드라이브 저장: Google</li>
+    </ul>
+
+    <h2>직접 확인할 수 있습니다</h2>
+    <p>이 사이트는 오픈 소스입니다. 전체 코드가 <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener">GitHub</a>에
+      공개되어 있어, 누구나 이 페이지에 적힌 대로 동작하는지 확인할 수 있습니다. 로그인과 드라이브 저장은
+      <code>static/core.js</code>에 있으며, 공개된 사이트는 그 저장소에서 그대로 만들어집니다.</p>
+
+    <h2>내 데이터 지우기</h2>
+    <ul>
+      <li>이 브라우저에서: 설정 › 내 데이터 › “이 브라우저에서 모두 지우기”</li>
+      <li>Google 드라이브에서: <strong>Inductive Notes</strong> 폴더를 삭제하십시오.</li>
+      <li>드라이브 접근 권한 거두기: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 계정 › 서드 파티 연결</a></li>
+    </ul>
+
+    <h2>문의</h2>
+    <p><a href="{{ get_url(path='@/about.md') }}">소개 페이지</a>를 보시거나{% if config.extra.contact_email %},
+      <a href="mailto:{{ config.extra.contact_email }}">{{ config.extra.contact_email }}</a>로 연락해 주십시오{% else %} 문의해 주십시오{% endif %}.</p>
+  </div>
+</main>
+{% endblock %}

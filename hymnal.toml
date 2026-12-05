@@ -1,0 +1,2419 @@
+# Hymn videos and words for the study pages' hymn view, keyed by the hymnary.org text
+# slug used in hymns.toml (https://hymnary.org/text/<slug>). `text` is given only for
+# public-domain words (checked on hymnary.org); otherwise the page links to hymnary.org.
+# `video` is a YouTube id, chosen for a classic, simple congregational or choir style, and
+# checked to play when embedded. `ko_number`/`ko_title`: the hymn in 새찬송가 (2006); `ko_video`: a 새찬송가
+# choir recording of that 장 (same embed check), shown when the site is in Korean.
+
+["o_lord_my_god_when_i_in_awesome_wonder"]
+title = "How Great Thou Art"
+words = "Words: Carl Boberg; tr. Stuart K. Hine (1949)"
+video = "cIOvTiii0Vk"
+video_source = "Daniel Baptist"
+ko_number = 79
+ko_title = "주 하나님 지으신 모든 세계"
+ko_video = "wpdLNdj4aXY"
+ko_video_source = "아이노스합창단"
+
+["joyful_joyful_we_adore_thee"]
+title = "Joyful, Joyful, We Adore Thee"
+words = "Words: Henry Van Dyke (1907)"
+video = "0lPpMyooeY0"
+video_source = "Daniel Baptist"
+ko_number = 64
+ko_title = "기뻐하며 경배하세"
+ko_video = "IPE15BreRRk"
+ko_video_source = "Beecompany 비컴퍼니"
+text = """
+1 Joyful, joyful, we adore You,
+God of glory, Lord of love;
+Hearts unfold like flow'rs before You,
+Op'ning to the sun above.
+Melt the clouds of sin and sadness;
+Drive the dark of doubt away;
+Giver of immortal gladness,
+Fill us with the light of day!
+
+2 All Your works with joy surround You,
+Earth and heav'n reflect Your rays,
+Stars and angels sing around You,
+Center of unbroken praise;
+Field and forest, vale and mountain,
+Flow'ry meadow, flashing sea,
+Chanting bird and flowing fountain
+Praising You eternally!
+
+3 Always giving and forgiving,
+Ever blessing, ever blest,
+Well-spring of the joy of living,
+Ocean-depth of happy rest!
+Loving Father, Christ our Brother,
+Let Your light upon us shine;
+Teach us how to love each other,
+Lift us to the joy divine.
+
+4 Mortals, join the mighty chorus,
+Which the morning stars began;
+God's own love is reigning o’er us,
+Joining people hand in hand.
+Ever singing, march we onward,
+Victors in the midst of strife;
+Joyful music leads us sunward
+In the triumph song of life.
+"""
+
+["this_is_my_fathers_world_and_to_my"]
+title = "This Is My Father's World"
+words = "Words: Maltbie D. Babcock (1901)"
+video = "Z7DY_RZxO8A"
+video_source = "Daniel Baptist"
+ko_number = 478
+ko_title = "참 아름다워라"
+ko_video = "4S_ZDL-9pr0"
+ko_video_source = "CTS - Topic"
+text = """
+1 This is my Father's world,
+And to my listening ears
+All nature sings, and round me rings
+The music of the spheres.
+This is my Father's world:
+I rest me in the thought
+Of rocks and trees, of skies and seas--
+His hand the wonders wrought.
+
+2 This is my Father's world:
+The birds their carols raise,
+The morning light, the lily white,
+Declare their Maker's praise.
+This is my Father's world:
+He shines in all that's fair;
+In the rustling grass I hear Him pass,
+He speaks to me everywhere.
+
+3 This is my Father's world:
+O let me ne'er forget
+That though the wrong seems oft so strong,
+God is the Ruler yet.
+This is my Father's world:
+Why should my heart be sad?
+The Lord is King: let the heavens ring!
+God reigns; let earth be glad!
+"""
+
+["amazing_grace_how_sweet_the_sound"]
+title = "Amazing Grace"
+words = "Words: John Newton (1779)"
+video = "CApT52sx3ew"
+video_source = "Daniel Baptist"
+ko_number = 305
+ko_title = "나 같은 죄인 살리신"
+ko_video = "xnCuLDwKzys"
+ko_video_source = "방주의 은혜"
+text = """
+1 Amazing grace (how sweet the sound)
+that saved a wretch like me!
+I once was lost, but now am found,
+was blind, but now I see.
+
+2 'Twas grace that taught my heart to fear,
+and grace my fears relieved;
+how precious did that grace appear
+the hour I first believed!
+
+3 Through many dangers, toils and snares
+I have already come:
+'tis grace has brought me safe thus far,
+and grace will lead me home.
+
+4 The Lord has promised good to me,
+his word my hope secures;
+he will my shield and portion be
+as long as life endures.
+
+5 Yes, when this flesh and heart shall fail,
+and mortal life shall cease:
+I shall possess, within the veil,
+a life of joy and peace.
+
+6 The earth shall soon dissolve like snow,
+the sun forbear to shine;
+but God, who called me here below,
+will be forever mine.
+"""
+
+["jesus_lover_of_my_soul"]
+title = "Jesus, Lover of My Soul"
+words = "Words: Charles Wesley (1740)"
+video = "nHLDSR-dJCM"
+video_source = "Martijn de Groot"
+ko_number = 388
+ko_title = "비바람이 칠 때와"
+ko_video = "QVk7cxWhDhE"
+ko_video_source = "Beecompany 비컴퍼니"
+text = """
+1 Jesus, lover of my soul,
+let me to thy bosom fly,
+while the nearer waters roll,
+while the tempest still is high;
+hide me, O my Savior, hide,
+till the storm of life is past;
+safe into the haven guide,
+O receive my soul at last!
+
+2 Other refuge have I none;
+hangs my helpless soul on thee;
+leave, ah! leave me not alone,
+still support and comfort me.
+All my trust on thee is stayed,
+all my help from thee I bring;
+cover my defenseless head
+with the shadow of thy wing.
+
+3 Plenteous grace with thee is found,
+grace to cover all my sin;
+let the healing streams abound;
+make and keep me pure within.
+Thou of life the fountain art;
+freely let me take of thee;
+spring thou up within my heart,
+rise to all eternity.
+"""
+
+["now_thank_we_all_our_god"]
+title = "Now Thank We All Our God"
+words = "Words: Martin Rinkart (1636); tr. Catherine Winkworth (1858)"
+video = "T9MPUJsEVEM"
+video_source = "Hymns of Grace"
+ko_number = 66
+ko_title = "다 감사드리세"
+ko_video = "pvAWZt1-iCo"
+ko_video_source = "CTS - Topic"
+text = """
+1 Now thank we all our God
+with heart and hands and voices,
+who wondrous things has done,
+in whom his world rejoices;
+who from our mothers' arms
+has blessed us on our way
+with countless gifts of love,
+and still is ours today.
+
+2 O may this bounteous God
+through all our life be near us,
+with ever joyful hearts
+and blessed peace to cheer us,
+to keep us in his grace,
+and guide us when perplexed,
+and free us from all ills
+of this world in the next.
+
+3 All praise and thanks to God
+the Father now be given,
+the Son and Spirit blest,
+who reign in highest heaven
+the one eternal God,
+whom heaven and earth adore;
+for thus it was, is now,
+and shall be evermore.
+"""
+
+["come_thou_fount_of_every_blessing"]
+title = "Come, Thou Fount of Every Blessing"
+words = "Words: Robert Robinson (1758)"
+video = "DV-V4xZMQx0"
+video_source = "Hymns of Grace"
+ko_number = 28
+ko_title = "복의 근원 강림하사"
+ko_video = "Iq56spC2SHw"
+ko_video_source = "국립합창단 - Topic"
+text = """
+1 Come, thou Fount of every blessing;
+tune my heart to sing thy grace;
+streams of mercy, never ceasing,
+call for songs of loudest praise.
+Teach me some melodious sonnet,
+sung by flaming tongues above;
+praise the mount! I’m fixed upon it,
+mount of God’s unchanging love!
+
+2 Here I raise my Ebenezer;
+hither by thy help I’m come;
+and I hope, by thy good pleasure,
+safely to arrive at home.
+Jesus sought me when a stranger,
+wandering from the fold of God;
+he, to rescue me from danger,
+interposed his precious blood.
+
+3 O to grace how great a debtor
+daily I’m constrained to be!
+Let that grace now, like a fetter,
+bind my wandering heart to thee.
+Prone to wander, Lord, I feel it,
+prone to leave the God I love;
+here’s my heart; O take and seal it;
+seal it for thy courts above.
+"""
+
+["standing_on_the_promises_of_christ_my_ki"]
+title = "Standing on the Promises"
+words = "Words: Russell Kelso Carter (1886)"
+video = "169V4rFtfqY"
+video_source = "Daniel Baptist"
+ko_number = 546
+ko_title = "주님 약속하신 말씀 위에 서"
+ko_video = "hmQ1phIBtbA"
+ko_video_source = "아이노스합창단"
+text = """
+1 Standing on the promises of Christ, my King!
+Through eternal ages let His praises ring.
+"Glory in the highest!" I will shout and sing,
+standing on the promises of God.
+
+Refrain:
+Standing, standing,
+standing on the promises of God, my Savior;
+standing, standing,
+I’m standing on the promises of God.
+
+2 Standing on the promises that cannot fail!
+When the howling storms of doubt and fear assail,
+by the living Word of God I shall prevail,
+standing on the promises of God. [Refrain]
+
+3 Standing on the promises, I now can see
+perfect, present cleansing in the blood for me;
+standing in the liberty where Christ makes free,
+standing on the promises of God. [Refrain]
+
+4 Standing on the promises of Christ, the Lord,
+bound to Him eternally by love’s strong cord,
+overcoming daily with the Spirit’s Sword,
+standing on the promises of God. [Refrain]
+
+5 Standing on the promises I cannot fall,
+list'ning ev'ry moment to the Spirit’s call,
+resting in my Savior as my all in all,
+standing on the promises of God. [Refrain]
+"""
+
+["the_god_of_abraham_praise_who_reigns"]
+title = "The God of Abraham Praise"
+video = "pKAIWQpbSH8"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 14
+ko_title = "주 우리 하나님"
+ko_video = "Tk6h0Fdtv60"
+ko_video_source = "CTS - Topic"
+text = """
+1 The God of Abraham praise,
+who reigns enthroned above,
+Ancient of everlasting days,
+and God of love.
+Jehovah, Great I AM!
+by earth and heaven confessed,
+I bow, and bless the sacred name
+for ever blest.
+
+2 The God of Abraham praise,
+at whose supreme command
+from earth I rise, and seek the joys
+at his right hand.
+I all on earth forsake,
+its wisdom, fame and power,
+and him my only portion make,
+my shield and tower.
+
+3 He by himself has sworn,
+I on his oath depend:
+I shall, on eagle's wings upborne,
+to heaven ascend;
+I shall behold his face,
+I shall his power adore
+and sing the wonders of his grace
+for evermore.
+
+4 There dwells the Lord our King,
+the Lord our Righteousness,
+triumphant o'er the world and sin,
+the Prince of Peace;
+on Zion's sacred height
+his kingdom he maintains,
+and glorious with his saints in light
+for ever reigns.
+
+5 The whole triumphant host
+give thanks to God on high;
+'Hail, Father, Son, and Holy Ghost!'
+they ever cry.
+Hail, Abraham's God, and mine!–
+I join the heavenly praise–
+all might and majesty are thine,
+through endless days.
+"""
+
+["what_a_friend_we_have_in_jesus_all_our_s"]
+title = "What a Friend We Have in Jesus"
+words = "Words: Joseph Medlicott Scriven (1855)"
+video = "-2skxuowcaY"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 369
+ko_title = "죄짐 맡은 우리 구주"
+ko_video = "HtIPHY3DdZc"
+ko_video_source = "방주의 은혜"
+text = """
+1 What a friend we have in Jesus,
+all our sins and griefs to bear!
+What a privilege to carry
+everything to God in prayer!
+O what peace we often forfeit,
+O what needless pain we bear,
+all because we do not carry
+everything to God in prayer!
+
+2 Have we trials and temptations?
+Is there trouble anywhere?
+We should never be discouraged;
+take it to the Lord in prayer!
+Can we find a friend so faithful
+who will all our sorrows share?
+Jesus knows our every weakness;
+take it to the Lord in prayer!
+
+3 Are we weak and heavy laden,
+cumbered with a load of care?
+Precious Savior, still our refuge--
+take it to the Lord in prayer!
+Do your friends despise, forsake you?
+Take it to the Lord in prayer!
+In his arms he'll take and shield you;
+you will find a solace there.
+"""
+
+["my_jesus_as_thou_wilt"]
+title = "My Jesus, As Thou Wilt"
+words = "Words: Benjamin Schmolck (c. 1704); tr. Jane Borthwick (1854)"
+video = "J0RX7D8NZ1A"
+video_source = "John Rogers acapella Gospel Hymns"
+ko_number = 549
+ko_title = "내 주여 뜻대로"
+ko_video = "M1ZxVQC7vYY"
+ko_video_source = "Beecompany 비컴퍼니"
+text = """
+1 My Jesus, as Thou wilt!
+O may Thy will be mine!
+Into Thy hand of love
+I would my all resign.
+Through sorrow or thro' joy,
+Conduct me as Thine own;
+And help me still to say,
+"My Lord, Thy will be done."
+
+2 My Jesus, as Thou wilt!
+Tho' seen thro' many a tear,
+Let not my star of hope
+Grow dim or disappear.
+Since Thou on earth hast wept
+And sorrowed oft alone,
+If I must weep with Thee,
+My Lord, Thy will be done.
+
+3 My Jesus, as Thou wilt!
+All shall be well for me;
+Each changing future scene
+I gladly trust with Thee.
+Straight to my home above
+I travel calmly on,
+And sing, in life or death,
+"My Lord, Thy will be done."
+AMEN.
+"""
+
+["all_the_way_my_savior_leads_me"]
+title = "All the Way My Savior Leads Me"
+words = "Words: Fanny Crosby (1875)"
+video = "awQI1reZbzU"
+video_source = "Daniel Baptist"
+ko_number = 384
+ko_title = "나의 갈 길 다 가도록"
+ko_video = "kJziSKz6GiA"
+ko_video_source = "아이노스합창단"
+text = """
+1 All the way my Savior leads me.
+What have I to ask beside?
+Can I doubt his tender mercy,
+Who thru' life has been my Guide?
+Heav'nly peace, divinest comfort,
+Here by faith in him to dwell!
+For I know, whate’er befall me,
+Jesus fashions all things well.
+
+2 All the way my Savior leads me,
+Cheers each winding path I tread;
+Gives me grace for ev’ry trial,
+Feeds me with the living Bread.
+Tho' my weary steps may falter,
+And my soul athirst may be,
+Gushing from the Rock before me,
+Lo! A spring of joy I see.
+
+3 All the way my Savior leads me;
+Oh, the fullness of His love!
+Perfect rest to me is promised
+In my Father’s house above.
+When my spirit, cloth'd immortal,
+Wings its flight to realms of day
+This my song thru' endless ages:
+Jesus led me all the way.
+"""
+
+["when_upon_lifes_billows_you_are_tempest"]
+title = "Count Your Blessings"
+words = "Words: Johnson Oatman, Jr. (1897)"
+video = "pLtMtaKae-4"
+video_source = "Daniel Baptist"
+ko_number = 429
+ko_title = "세상 모든 풍파 너를 흔들어"
+ko_video = "ko3isOja3wc"
+ko_video_source = "서울모테트합창단SeoulMotetChoir"
+text = """
+1 When upon life's billows you are tempest tossed,
+When you are discouraged, thinking all is lost,
+Count your many blessings, name them one by one,
+And it will surprise you what the Lord hath done.
+
+Refrain:
+Count your blessings, name them one by one;
+Count your blessings, see what God hath done;
+Count your blessings, name them one by one;
+Count your many blessings, see what God hath done.
+
+2 Are you ever burdened with a load of care?
+Does the cross seem heavy you are called to bear?
+Count your many blessings, ev'ry doubt will fly,
+And you will be singing as the days go by. [Refrain]
+
+3 When you look at others with their lands and gold,
+Think that Christ has promised you His wealth untold;
+Count your many blessings, money cannot buy
+Your reward in heaven, nor your home on high. [Refrain]
+
+4 So, amid the conflict, whether great or small,
+Do not be discouraged, God is over all;
+Count your many blessings, angels will attend,
+Help and comfort give you to your journey's end. [Refrain]
+"""
+
+["nearer_my_god_to_thee"]
+title = "Nearer, My God, to Thee"
+words = "Words: Sarah Flower Adams (1840)"
+video = "EbnQKie-yak"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 338
+ko_title = "내 주를 가까이 하게 함은"
+ko_video = "Eoe0glA0oKQ"
+ko_video_source = "CTS - Topic"
+text = """
+1 Nearer, my God, to thee, nearer to thee!
+E'en though it be a cross that raiseth me,
+still all my song shall be,
+nearer, my God, to thee;
+nearer, my God, to thee, nearer to thee!
+
+2 Though like the wanderer, the sun gone down,
+darkness be over me, my rest a stone;
+yet in my dreams I'd be
+nearer, my God, to thee;
+nearer, my God, to thee, nearer to thee!
+
+3 There let the way appear, steps unto heaven;
+all that thou sendest me, in mercy given;
+angels to beckon me
+nearer, my God, to thee;
+nearer, my God, to thee, nearer to thee!
+
+4 Then, with my waking thoughts bright with thy praise,
+out of my stony griefs Bethel I'll raise;
+so by my woes to be
+nearer, my God, to thee;
+nearer, my God, to thee, nearer to thee!
+
+5 Or if, on joyful wing cleaving the sky,
+sun, moon, and stars forgot, upward I fly,
+still all my song shall be,
+nearer, my God, to thee;
+nearer, my God, to thee, nearer to thee!
+"""
+
+["be_not_dismayed_whateer_betide"]
+title = "God Will Take Care of You"
+words = "Words: Civilla D. Martin (1905)"
+video = "kFSTlN_9Ev0"
+video_source = "Daniel Baptist"
+ko_number = 382
+ko_title = "너 근심 걱정 말아라"
+ko_video = "I6XkR1wkxr4"
+ko_video_source = "Beecompany 비컴퍼니"
+text = """
+1 Be not dismayed whate’er betide;
+God will take care of you.
+Beneath His wings of love abide;
+God will take care of you.
+
+Refrain:
+God will take care of you,
+through ev'ry day, o’er all the way.
+He will take care of you;
+God will take care of you.
+
+2 Through days of toil when heart doth fail,
+God will take care of you.
+When dangers fierce your path assail,
+God will take care of you. [Refrain]
+
+3 All you may need He will provide;
+God will take care of you.
+All strength you need will be supplied;
+God will take care of you. [Refrain]
+
+4 No matter what may be the test,
+God will take care of you.
+Lean, weary one, upon His breast;
+God will take care of you. [Refrain]
+"""
+
+["our_god_our_help_in_ages_past"]
+title = "O God, Our Help in Ages Past"
+words = "Words: Isaac Watts (1719)"
+video = "iJU8u9tf5dk"
+video_source = "Hymns of Grace"
+ko_number = 71
+ko_title = "예부터 도움 되시고"
+ko_video = "Ysg8xZvh3eg"
+ko_video_source = "CTS - Topic"
+text = """
+1 Our God, our help in ages past,
+Our hope for years to come,
+Our shelter from the stormy blast,
+And our eternal home:
+
+2 Under the shadow of your throne
+Your saints have dwelt secure;
+Sufficient is your arm alone,
+And our defense is sure.
+
+3 Before the hills in order stood
+Or Earth received her frame,
+From everlasting you are God,
+To endless years the same.
+
+4 A thousand ages in your sight
+Are like an evening gone,
+Short as the watch that ends the night
+Before the rising sun.
+
+5 Time, like an ever-rolling stream,
+Bears all its sons away;
+They fly, forgotten, as a dream
+Dies at the op’ning day.
+
+6 Like flow’ry fields the nations stand,
+Pleased with the morning light;
+The flow’rs beneath the mower’s hand
+Lie with’ring ere ’tis night.
+
+7 Our God, our help in ages past,
+Our hope for years to come,
+Be thou our guard while troubles last
+And our eternal home.
+"""
+
+["i_can_hear_my_savior_calling"]
+title = "Where He Leads Me"
+words = "Words: E. W. Blandly (1890)"
+video = "f9BsTaB84Kk"
+video_source = "Kaleb Brasee"
+ko_number = 324
+ko_title = "예수 나를 오라 하네"
+ko_video = "YaHaLnHtwAo"
+ko_video_source = "CTS - Topic"
+text = """
+1 I can hear my Savior calling,
+I can hear my Savior calling,
+I can hear my Savior calling,
+"Take thy cross and follow, follow Me."
+
+2 I'll go with Him through the garden,
+I'll go with Him through the garden,
+I'll go with Him through the garden,
+I'll go with Him, with Him all the way.
+
+3 I'll go with Him through the judgment,
+I'll go with Him through the judgment,
+I'll go with Him through the judgment,
+I'll go with Him, with Him all the way.
+
+4 He will give me grace and glory,
+He will give me grace and glory,
+He will give me grace and glory,
+and go with me, with me all the way.
+
+5 Where He leads me I will follow,
+where He leads me I will follow,
+where He leads me I will follow,
+I'll go with Him, with Him all the way.
+"""
+
+["a_mighty_fortress_is_our_god_a_bulwark"]
+title = "A Mighty Fortress Is Our God"
+words = "Words: Martin Luther (1529); tr. Frederic Henry Hedge (1852)"
+video = "vyedsfF6hNk"
+video_source = "Hymns of Grace"
+ko_number = 585
+ko_title = "내 주는 강한 성이요"
+ko_video = "hnAt8GQGAbU"
+ko_video_source = "방주의 은혜"
+text = """
+1 A mighty fortress is our God,
+a bulwark never failing;
+our helper he, amid the flood
+of mortal ills prevailing.
+For still our ancient foe
+does seek to work us woe;
+his craft and power are great,
+and armed with cruel hate,
+on earth is not his equal.
+
+2 Did we in our own strength confide,
+our striving would be losing,
+were not the right Man on our side,
+the Man of God's own choosing.
+You ask who that may be?
+Christ Jesus, it is he;
+Lord Sabaoth his name,
+from age to age the same;
+and he must win the battle.
+
+3 And though this world, with devils filled,
+should threaten to undo us,
+we will not fear, for God has willed
+his truth to triumph through us.
+The prince of darkness grim,
+we tremble not for him;
+his rage we can endure,
+for lo! his doom is sure;
+one little word shall fell him.
+
+4 That Word above all earthly powers
+no thanks to them abideth;
+the Spirit and the gifts are ours
+through him who with us sideth.
+Let goods and kindred go,
+this mortal life also;
+the body they may kill:
+God's truth abideth still;
+his kingdom is forever!
+"""
+
+["what_can_wash_away_my_sin"]
+title = "Nothing but the Blood"
+words = "Words: Robert Lowry (1876)"
+video = "jgxcVyK9ceY"
+video_source = "Daniel Baptist"
+ko_number = 252
+ko_title = "나의 죄를 씻기는"
+ko_video = "iYRNOrX7R1c"
+ko_video_source = "CTS - Topic"
+text = """
+1 What can wash away my sin?
+Nothing but the blood of Jesus.
+What can make me whole again?
+Nothing but the blood of Jesus.
+
+Refrain:
+O precious is the flow
+that makes me white as snow;
+no other fount I know;
+nothing but the blood of Jesus.
+
+2 For my pardon this I see:
+nothing but the blood of Jesus.
+For my cleansing this my plea:
+nothing but the blood of Jesus. [Refrain]
+
+3 Nothing can for sin atone:
+nothing but the blood of Jesus.
+Naught of good that I have done:
+nothing but the blood of Jesus. [Refrain]
+
+4 This is all my hope and peace:
+nothing but the blood of Jesus.
+This is all my righteousness:
+nothing but the blood of Jesus. [Refrain]
+"""
+
+["guide_me_o_thou_great_jehovah"]
+title = "Guide Me, O Thou Great Jehovah"
+words = "Words: William Williams (1745); tr. Peter Williams (1771)"
+video = "aouDfAZvUBM"
+video_source = "Daniel Baptist"
+ko_number = 377
+ko_title = "전능하신 주 하나님"
+ko_video = "0YuVTVmFlSY"
+ko_video_source = "CTS - Topic"
+text = """
+1 Guide me, O my great Redeemer,
+pilgrim through this barren land;
+I am weak, but you are mighty;
+hold me with your powerful hand.
+Bread of heaven, bread of heaven,
+feed me now and evermore,
+feed me now and evermore.
+
+2 Open now the crystal fountain,
+where the healing waters flow.
+Let the fire and cloudy pillar
+lead me all my journey through.
+Strong Deliverer, strong Deliverer,
+ever be my strength and shield,
+ever be my strength and shield.
+
+3 When I tread the verge of Jordan,
+bid my anxious fears subside.
+Death of death, and hell's Destruction,
+land me safe on Canaan's side.
+Songs of praises, songs of praises
+I will ever sing to you,
+I will ever sing to you.
+"""
+
+["rock_of_ages_cleft_for_me_let_me_hide"]
+title = "Rock of Ages, Cleft for Me"
+words = "Words: Augustus Toplady (1776)"
+video = "cv4qQgiO5fQ"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 494
+ko_title = "만세 반석 열리니"
+ko_video = "qPWHTtRPdCU"
+ko_video_source = "CTS - Topic"
+text = """
+1 Rock of Ages, cleft for me,
+let me hide myself in thee;
+let the water and the blood,
+from thy wounded side which flowed,
+be of sin the double cure;
+save from wrath and make me pure.
+
+2 Not the labors of my hands
+can fulfill thy law's demands;
+could my zeal no respite know,
+could my tears forever flow,
+all for sin could not atone;
+thou must save, and thou alone.
+
+3 Nothing in my hand I bring,
+simply to the cross I cling;
+naked, come to thee for dress;
+helpless, look to thee for grace;
+foul, I to the fountain fly;
+wash me, Savior, or I die.
+
+4 While I draw this fleeting breath,
+when mine eyes shall close in death,
+when I soar to worlds unknown,
+see thee on thy judgment throne,
+Rock of Ages, cleft for me,
+let me hide myself in thee.
+"""
+
+["take_my_life_and_let_it_be"]
+title = "Take My Life and Let It Be"
+words = "Words: Frances Ridley Havergal (1874)"
+video = "gVyWpfEY0Kc"
+video_source = "Hymns of Grace"
+ko_number = 213
+ko_title = "나의 생명 드리니"
+ko_video = "0Z-jt5JAER0"
+ko_video_source = "CTS - Topic"
+text = """
+1 Take my life and let it be
+consecrated, Lord, to thee.
+Take my moments and my days;
+let them flow in endless praise,
+let them flow in endless praise.
+
+2 Take my hands and let them move
+at the impulse of thy love.
+Take my feet and let them be
+swift and beautiful for thee,
+swift and beautiful for thee.
+
+3 Take my voice and let me sing
+always, only, for my King.
+Take my lips and let them be
+filled with messages from thee,
+filled with messages from thee.
+
+4 Take my silver and my gold;
+not a mite would I withhold.
+Take my intellect and use
+every power as thou shalt choose,
+every power as thou shalt choose.
+
+5 Take my will and make it thine;
+it shall be no longer mine.
+Take my heart it is thine own;
+it shall be thy royal throne,
+it shall be thy royal throne.
+
+6 Take my love; my Lord, I pour
+at thy feet its treasure store.
+Take myself, and I will be
+ever, only, all for thee,
+ever, only, all for thee.
+"""
+
+["sing_them_over_again_to_me_wonderful"]
+title = "Wonderful Words of Life"
+words = "Words: P. P. Bliss (1874)"
+video = "7aM_SLl_mQc"
+video_source = "Daniel Baptist"
+ko_number = 200
+ko_title = "달고 오묘한 그 말씀"
+ko_video = "8-B0uMUs3rM"
+ko_video_source = "CTS - Topic"
+text = """
+1 Sing them over again to me,
+wonderful words of life;
+let me more of their beauty see,
+wonderful words of life;
+words of life and beauty,
+teach me faith and duty.
+
+Refrain:
+Beautiful words, wonderful words,
+wonderful words of life.
+Beautiful words, wonderful words,
+wonderful words of life.
+
+2 Christ, the blessed one, gives to all
+wonderful words of life;
+sinner, list to the loving call,
+wonderful words of life;
+all so freely given,
+wooing us to heaven. [Refrain]
+
+3 Sweetly echo the gospel call,
+wonderful words of life;
+offer pardon and peace to all,
+wonderful words of life;
+Jesus, only Savior,
+sanctify forever. [Refrain]
+"""
+
+["there_is_a_fountain_filled_with_blood_dr"]
+title = "There Is a Fountain"
+words = "Words: William Cowper (1772)"
+video = "583sRsRd7lE"
+video_source = "A Cappella Hymns"
+ko_number = 258
+ko_title = "샘물과 같은 보혈은"
+ko_video = "ahJ7B7bAr9U"
+ko_video_source = "방주의 은혜"
+text = """
+1 There is a fountain filled with blood
+Drawn from Immanuel's veins;
+And sinners, plunged beneath that flood,
+Lose all their guilty stains:
+Lose all their guilty stains,
+Lose all their guilty stains;
+And sinners, plunged beneath that flood,
+Lose all their guilty stains.
+
+2 The dying thief rejoiced to see
+That fountain in his day;
+And there may I, though vile as he,
+Wash all my sins away:
+Wash all my sins away,
+Wash all my sins away;
+And there may I, though vile as he,
+Wash all my sins away.
+
+3 Dear dying Lamb, Thy precious blood
+Shall never lose its pow'r,
+Till all the ransomed Church of God
+Be saved, to sin no more:
+Be saved, to sin no more,
+Be saved, to sin no more;
+Till all the ransomed Church of God
+Be saved to sin no more.
+
+4 E'er since by faith I saw the stream
+Thy flowing wounds supply,
+Redeeming love has been my theme,
+And shall be till I die:
+And shall be till I die,
+And shall be till I die;
+Redeeming love has been my theme,
+And shall be till I die.
+
+5 When this poor lisping, stamm'ring tongue
+Lies silent in the grave,
+Then in a nobler, sweeter song
+I'll sing Thy pow'r to save:
+I'll sing Thy pow'r to save,
+I'll sing Thy pow'r to save;
+Then in a nobler, sweeter song
+I'll sing Thy pow'r to save.
+"""
+
+["love_divine_all_loves_excelling"]
+title = "Love Divine, All Loves Excelling"
+words = "Words: Charles Wesley (1747)"
+video = "aBEAM07t44I"
+video_source = "Daniel Baptist"
+ko_number = 15
+ko_title = "하나님의 크신 사랑"
+ko_video = "5bxInix_v8M"
+ko_video_source = "CTS - Topic"
+text = """
+1 Love divine, all loves excelling,
+Joy of Heav'n to Earth come down,
+Fix in us thy humble dwelling,
+All thy faithful mercies crown;
+Jesus, thou art all compassion,
+Pure, unbounded love thou art;
+Visit us with thy salvation,
+Enter ev'ry trembling heart.
+
+2 Breathe, O breathe thy loving Spirit
+Into ev'ry troubled breast;
+Let us all in thee inherit,
+Let us find thy promised rest;
+Take away our love of sinning;
+Alpha and Omega be;
+End of faith as its beginning,
+Set our hearts at liberty.
+
+3 Come, Almighty to deliver;
+Let us all thy grace receive;
+Suddenly return, and never,
+Never more thy temples leave.
+Thee we would be always blessing,
+Serve thee as thy host above,
+Pray, and praise thee without ceasing,
+Glory in thy perfect love.
+
+4 Finish, then, thy new creation;
+Pure and spotless let us be;
+Let us see thy great salvation
+Perfectly restored in thee;
+Changed from glory into glory
+Till in Heav'n we take our place,
+Till we cast our crowns before thee,
+Lost in wonder, love, and praise!
+"""
+
+["sweet_hour_of_prayer_sweet_hour_of_pray"]
+title = "Sweet Hour of Prayer"
+words = "Words: William W. Walford (1845)"
+video = "6mhML5jU-nE"
+video_source = "Kaleb Brasee"
+ko_number = 364
+ko_title = "내 기도하는 그 시간"
+ko_video = "E73WByNdZxI"
+ko_video_source = "방주의 은혜"
+text = """
+1 Sweet hour of prayer! sweet hour of prayer!
+that calls me from a world of care,
+and bids me at my Father's throne
+make all my wants and wishes known.
+In seasons of distress and grief,
+my soul has often found relief,
+and oft escaped the tempter's snare
+by thy return, sweet hour of prayer!
+
+2 Sweet hour of prayer! sweet hour of prayer!
+the joys I feel, the bliss I share
+of those whose anxious spirits burn
+with strong desires for thy return!
+With such I hasten to the place
+where God my Savior shows his face,
+and gladly take my station there,
+and wait for thee, sweet hour of prayer!
+
+3 Sweet hour of prayer! sweet hour of prayer!
+thy wings shall my petition bear
+to him whose truth and faithfulness
+engage the waiting soul to bless.
+And since he bids me seek his face,
+believe his word, and trust his grace,
+I'll cast on him my every care,
+and wait for thee, sweet hour of prayer!
+"""
+
+["abide_with_me_fast_falls_the_eventide"]
+title = "Abide with Me"
+words = "Words: Henry Francis Lyte (1847)"
+video = "1wS0o7HMJiQ"
+video_source = "A Cappella Hymns"
+ko_number = 481
+ko_title = "때 저물어서 날이 어두니"
+ko_video = "s4sARtbKyjM"
+ko_video_source = "Beecompany 비컴퍼니"
+text = """
+1 Abide with me: fast falls the eventide;
+the darkness deepens; Lord, with me abide.
+When other helpers fail and comforts flee,
+Help of the helpless, O abide with me.
+
+2 Swift to its close ebbs out life's little day;
+earth's joys grow dim, its glories pass away.
+Change and decay in all around I see.
+O thou who changest not, abide with me.
+
+3 I need thy presence every passing hour.
+What but thy grace can foil the tempter's power?
+Who like thyself my guide and strength can be?
+Through cloud and sunshine, O abide with me.
+
+4 I fear no foe with thee at hand to bless,
+ills have no weight, and tears no bitterness.
+Where is death's sting? Where, grave, thy victory?
+I triumph still, if thou abide with me.
+
+5 Hold thou thy cross before my closing eyes.
+Shine through the gloom and point me to the skies.
+Heaven's morning breaks and earth's vain shadows flee;
+in life, in death, O Lord, abide with me.
+"""
+
+["holy_holy_holy_lord_god_almighty_early"]
+title = "Holy, Holy, Holy"
+words = "Words: Reginald Heber (1823)"
+video = "zzM9P_Gqw-s"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 8
+ko_title = "거룩 거룩 거룩 전능하신 주님"
+ko_video = "1Rkgx6oYmpo"
+ko_video_source = "방주의 은혜"
+text = """
+1 Holy, holy, holy! Lord God Almighty!
+Early in the morning our song shall rise to thee;
+holy, holy, holy, merciful and mighty!
+God in three Persons, blessed Trinity!
+
+2 Holy, holy, holy! all the saints adore thee,
+casting down their golden crowns around the glassy sea;
+cherubim and seraphim, falling down before thee,
+who wert, and art, and evermore shalt be.
+
+3 Holy, holy, holy! though the darkness hide thee,
+though the eye of sinful man thy glory may not see;
+only thou art holy, there is none beside thee,
+perfect in pow'r, in love and purity.
+
+4 Holy, holy, holy! Lord God Almighty!
+All thy works shall praise thy name, in earth and sky and sea;
+holy, holy, holy, merciful and mighty!
+God in three Persons, blessed Trinity!
+"""
+
+["all_to_jesus_i_surrender"]
+title = "I Surrender All"
+words = "Words: Judson W. Van DeVenter (1896)"
+video = "F5IIONxVU1c"
+video_source = "A Cappella Hymns"
+ko_number = 50
+ko_title = "내게 있는 모든 것을"
+ko_video = "xJR8mW0sN5U"
+ko_video_source = "CTS - Topic"
+text = """
+1 All to Jesus I surrender,
+All to Him I freely give;
+I will ever love and trust Him,
+In His presence daily live.
+
+Refrain:
+I surrender all, I surrender all;
+All to Thee, my blessed Savior,
+I surrender all.
+
+2 All to Jesus I surrender,
+Make me, Savior, wholly Thine;
+Let me feel Thy Holy Spirit,
+Truly know that Thou art mine. [Refrain]
+
+3 All to Jesus I surrender,
+Lord, I give myself to Thee;
+Fill me with Thy love and power,
+Let Thy blessing fall on me. [Refrain]
+"""
+
+["alas_and_did_my_savior_bleed"]
+title = "Alas! and Did My Savior Bleed"
+words = "Words: Isaac Watts (1707)"
+video = "OtxCJKoQDFI"
+video_source = "A Cappella Hymns"
+ko_number = 143
+ko_title = "웬말인가 날 위하여"
+ko_video = "AK7ZxameQlE"
+ko_video_source = "CTS - Topic"
+text = """
+1 Alas! and did my Savior bleed,
+and did my Sovereign die!
+Would he devote that sacred head
+for sinners such as I?
+
+2 Was it for crimes that I have done,
+he groaned upon the tree?
+Amazing pity! Grace unknown!
+And love beyond degree!
+
+3 Well might the sun in darkness hide,
+and shut its glories in,
+when God, the mighty maker, died
+for his own creature's sin.
+
+4 Thus might I hide my blushing face
+while his dear cross appears;
+dissolve my heart in thankfulness,
+and melt mine eyes to tears.
+
+5 But drops of tears can ne'er repay
+the debt of love I owe.
+Here, Lord, I give myself away;
+'tis all that I can do.
+"""
+
+["a_charge_to_keep_i_have"]
+title = "A Charge to Keep I Have"
+words = "Words: Charles Wesley (1762)"
+video = "n0krlEXetPg"
+video_source = "A Cappella Hymns"
+ko_number = 595
+ko_title = "나 맡은 본분은"
+ko_video = "a5jJGTliov4"
+ko_video_source = "방주의 은혜"
+text = """
+1 A charge to keep I have,
+a God to glorify,
+a never-dying soul to save,
+and fit it for the sky.
+
+2 To serve the present age,
+my calling to fulfill,
+O may it all my pow'rs engage
+to do my Master's will!
+
+3 Arm me with watchful care
+as in Thy sight to live,
+and now Thy servant, Lord, prepare
+a strict account to give!
+
+4 Help me to watch and pray,
+and still on Thee rely,
+O let me not my trust betray,
+but press to realms on high.
+"""
+
+["i_hear_the_savior_say_thy_strength_indee"]
+title = "Jesus Paid It All"
+words = "Words: Elvina M. Hall (1865)"
+video = "f30KtH7SFLg"
+video_source = "Hymns of Grace"
+ko_number = 263
+ko_title = "이 세상 험하고"
+ko_video = "Nfkn2RTG-YQ"
+ko_video_source = "방주의 은혜"
+text = """
+1 I hear the Savior say,
+"Thy strength indeed is small,
+Child of weakness, watch and pray,
+Find in Me thine all in all."
+
+Refrain:
+Jesus paid it all,
+All to Him I owe;
+Sin had left a crimson stain,
+He washed it white as snow.
+
+2 Lord, now indeed I find
+Thy pow'r and Thine alone,
+Can change the leper's spots
+And melt the heart of stone. [Refrain]
+
+3 For nothing good have I
+Where-by Thy grace to claim;
+I'll wash my garments white
+In the blood of Calv'ry's Lamb. [Refrain]
+
+4 And when, before the throne,
+I stand in Him complete,
+"Jesus died my soul to save,"
+My lips shall still repeat. [Refrain]
+"""
+
+["be_thou_my_vision_o_lord_of_my_heart"]
+title = "Be Thou My Vision"
+words = "Words: Mary E. Byrne (1905)"
+video = "UUINLqhiN8c"
+video_source = "Daniel Baptist"
+ko_number = 484
+ko_title = "내 맘의 주여 소망되소서"
+ko_video = "fZuVzgs97l0"
+ko_video_source = "CTS - Topic"
+text = """
+1 Be thou my vision, O Lord of my heart;
+Naught be all else to me save that thou art.
+Thou my best thought by day and by night;
+Waking or sleeping, thy presence my light.
+
+2 Be thou my wisdom, and thou my true Word;
+I ever with thee and thou with me, Lord.
+Thou my great Father, I thy dear child;
+Thou in me dwelling, with thee reconciled.
+
+3 Be thou my breastplate, my sword for the fight;
+Be thou my dignity, thou my delight.
+Thou my soul's shelter, thou my high tow'r;
+Raise thou me Heav'nward, O Pow'r of my pow'r.
+
+4 Riches I heed not, nor vain, empty praise;
+Thou mine inheritance, now and always.
+Thou and thou only, first in my heart,
+High King of Heaven, my treasure thou art.
+
+5 High King of Heaven, my victory won,
+May I reach Heaven's joys, O bright Heav'ns Sun!
+Heart of my heart, whatever befall,
+Still be my vision, O Ruler of all.
+"""
+
+["take_time_to_be_holy"]
+title = "Take Time to Be Holy"
+words = "Words: William D. Longstaff (ca. 1882)"
+video = "x3LwJfpU01s"
+video_source = "Daniel Baptist"
+ko_number = 420
+ko_title = "너 성결키 위해"
+ko_video = "MfTdy-q3ZdI"
+ko_video_source = "방주의 은혜"
+text = """
+1 Take time to be holy, speak oft with thy Lord;
+abide in Him always, and feed on His word.
+Make friends of God’s children, help those who are weak,
+forgetting in nothing His blessing to seek.
+
+2 Take time to be holy, the world rushes on;
+spend much time in secret with Jesus alone.
+By looking to Jesus, like Him thou shalt be;
+thy friends in thy conduct His likeness shall see.
+
+3 Take time to be holy, let Him be thy guide,
+and run not before Him, whatever betide.
+In joy or in sorrow, still follow the Lord,
+and, looking to Jesus, still trust in His word.
+
+4 Take time to be holy, be calm in thy soul,
+each thought and each motive beneath His control.
+Thus led by His Spirit to fountains of love,
+thou soon shalt be fitted for service above.
+"""
+
+["o_for_a_thousand_tongues_to_sing_my"]
+title = "O for a Thousand Tongues to Sing"
+words = "Words: Charles Wesley (1739)"
+video = "CFJvBwgmK_c"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 23
+ko_title = "만 입이 내게 있으면"
+ko_video = "hA-iIjBvzhs"
+ko_video_source = "국립합창단 - Topic"
+text = """
+1 O for a thousand tongues to sing
+my great Redeemer's praise,
+the glories of my God and King,
+the triumphs of his grace!
+
+2 My gracious Master and my God,
+assist me to proclaim,
+to spread thro' all the earth abroad
+the honors of your name.
+
+3 Jesus! the name that charms our fears,
+that bids our sorrows cease,
+'tis music in the sinner's ears,
+'tis life and health and peace.
+
+4 He breaks the power of cancelled sin,
+he sets the prisoner free;
+his blood can make the foulest clean;
+his blood availed for me.
+
+5 To God all glory, praise, and love
+be now and ever given
+by saints below and saints above,
+the Church in earth and heaven.
+"""
+
+["great_is_thy_faithfulness_o_god_my_fathe"]
+title = "Great Is Thy Faithfulness"
+words = "Words: Thomas O. Chisholm (1923)"
+video = "r4ox4es1jo8"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 393
+ko_title = "오 신실하신 주"
+ko_video = "xmnqyCRBCGI"
+ko_video_source = "CTS - Topic"
+text = """
+1 Great is thy faithfulness, O God, my Father;
+There is no shadow of turning with thee.
+Thou changest not, thy compassions, they fail not;
+As thou hast been, thou forever wilt be.
+
+Refrain:
+Great is thy faithfulness,
+Great is thy faithfulness,
+Morning by morning new mercies I see.
+All I have needed thy hand hast provided;
+Great is thy faithfulness,
+Lord unto me.
+
+2 Summer and winter and springtime and harvest,
+Sun, moon, and stars in their courses above
+Join with all nature in manifold witness
+To thy great faithfulness, mercy, and love. [Refrain]
+
+3 Pardon for sin and a peace that endureth,
+Thine own dear presence to cheer and to guide;
+Strength for today and bright hope for tomorrow,
+Blessings all mine and ten thousand beside. [Refrain]
+"""
+
+["onward_christian_soldiers_marching_as"]
+title = "Onward, Christian Soldiers"
+words = "Words: S. Baring-Gould (1865)"
+video = "LgybEBy3rlM"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 351
+ko_title = "믿는 사람들은 주의 군사니"
+ko_video = "iOoe73KRQ_I"
+ko_video_source = "CTS - Topic"
+text = """
+1 Onward, Christian soldiers,
+marching as to war,
+With the cross of Jesus
+going on before!
+Christ, the royal Master,
+leads against the foe;
+Forward into battle,
+see his banner go!
+
+Refrain:
+Onward, Christian soldiers,
+marching as to war,
+With the cross of Jesus
+going on before!
+
+2 At the sign of triumph
+Satan's host doth flee;
+On, then, Christian soldiers,
+on to victory!
+Hell's foundations quiver
+at the shout of praise;
+Brothers, lift your voices,
+loud your anthems raise! [Refrain]
+
+3 Like a mighty army
+moves the church of God;
+Brothers, we are treading
+where the saints have trod;
+We are not divided;
+all one body we,
+One in hope and doctrine,
+one in charity. [Refrain]
+
+4 Onward, then, ye people,
+join our happy throng,
+Blend with ours your voices
+in the triumph song;
+Glory, laud, and honor,
+unto Christ the King;
+This thro' countless ages
+men and angels sing. [Refrain]
+"""
+
+["lead_kindly_light_amid_the_encircling_gl"]
+title = "Lead, Kindly Light"
+words = "Words: John Henry Newman (1833)"
+video = "1f4z1fnUqXM"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 379
+ko_title = "내 갈 길 멀고 밤은 깊은데"
+ko_video = "8UY2K0s7aro"
+ko_video_source = "CTS - Topic"
+text = """
+1 Lead, kindly Light, amid th' encircling gloom;
+O lead me on!
+The night is dark, and I am far from home;
+O lead me on!
+Keep firm my feet; I do not ask to see
+The distant scene, one step enough for me.
+
+2 I was not ever thus, nor prayed that you
+Should lead me on.
+I loved to choose and see my path, but now,
+Please lead me on!
+I loved the garish day, and spite of fears,
+Pride ruled my will; remember not past years.
+
+3 So long your pow'r has blest me, sure it still
+Will lead me on,
+O'er moor and fen, o'er crag and torrent, till
+The night is gone,
+And with the morn those angel faces smile,
+Which I have loved long since, and lost awhile.
+"""
+
+["tis_so_sweet_to_trust_in_jesus_just_to"]
+title = "'Tis So Sweet to Trust in Jesus"
+words = "Words: Louisa M. R. Stead (1882)"
+video = "tikyuV-2VGY"
+video_source = "Daniel Baptist"
+ko_number = 542
+ko_title = "구주 예수 의지함이"
+ko_video = "hPIsyDzEBOk"
+ko_video_source = "CTS - Topic"
+text = """
+1 'Tis so sweet to trust in Jesus,
+and to take him at his word;
+just to rest upon his promise,
+and to know, "Thus saith the Lord."
+
+Refrain:
+Jesus, Jesus, how I trust him!
+How I've proved him o'er and o'er!
+Jesus, Jesus, precious Jesus!
+O for grace to trust him more!
+
+2 O how sweet to trust in Jesus,
+just to trust his cleansing blood;
+and in simple faith to plunge me
+neath the healing, cleansing flood! [Refrain]
+
+3 Yes, 'tis sweet to trust in Jesus,
+just from sin and self to cease;
+just from Jesus simply taking
+life and rest, and joy and peace. [Refrain]
+"""
+
+["stand_up_stand_up_for_jesus_duffield"]
+title = "Stand Up, Stand Up for Jesus"
+words = "Words: George Duffield (1858)"
+video = "3ekINrft0uI"
+video_source = "Daniel Baptist"
+ko_number = 352
+ko_title = "십자가 군병들아"
+ko_video = "xFMg6RuQ_Ns"
+ko_video_source = "방주의 은혜"
+text = """
+1 Stand up, stand up for Jesus,
+ye soldiers of the cross;
+lift high His royal banner,
+it must not suffer loss.
+From vict'ry unto vict'ry
+His army shall He lead,
+till ev'ry foe is vanquished,
+and Christ is Lord indeed.
+
+2 Stand up, stand up for Jesus,
+the trumpet call obey;
+forth to the mighty conflict,
+in this His glorious day.
+Ye that are brave now serve him
+against unnumbered foes;
+let courage rise with danger,
+and strength to strength oppose.
+
+3 Stand up, stand up for Jesus,
+stand in His strength alone;
+the arm of flesh will fail you,
+ye dare not trust your own.
+Put on the gospel armor,
+each piece put on with prayer;
+where duty calls or danger,
+be never wanting there.
+
+4 Stand up, stand up for Jesus,
+the strife will not be long;
+this day the noise of battle,
+the next the victor's song.
+To him who over-cometh
+a crown of life shall be;
+they with the King of Glory
+shall reign eternally.
+"""
+
+["the_churchs_one_foundation"]
+title = "The Church's One Foundation"
+words = "Words: S. J. Stone (1866)"
+video = "bCdASxyPIKE"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 600
+ko_title = "교회의 참된 터는"
+ko_video = "kYDon_vGhDo"
+ko_video_source = "CTS - Topic"
+text = """
+1 The Church's one foundation
+Is Jesus Christ her Lord;
+She is his new creation,
+By water and the word;
+From Heav'n he came and sought her
+To be his holy bride;
+With his own blood he bought her,
+And for her life he died.
+
+2 Elect from ev'ry nation,
+Yet one o'er all the Earth,
+Her charter of salvation
+One Lord, one faith, one birth;
+One holy name she blesses,
+Partakes one holy food,
+And to one hope she presses,
+With ev'ry grace endued.
+
+3 'Mid toil and tribulation
+And tumult of her war,
+She waits the consummation
+Of peace forever more;
+Till with the vision glorious
+Her longing eyes are blest,
+And the great Church victorious
+Shall be the Church at rest.
+
+4 O happy ones and holy!
+Lord, give us grace that we
+Like them, the meek and lowly,
+On high may dwell with thee;
+There, past the border mountains,
+Where in sweet vales, the bride
+With thee, by living fountains,
+Forever shall abide!
+"""
+
+["on_a_hill_far_away_stood_an_old_rugged"]
+title = "The Old Rugged Cross"
+words = "Words: George Bennard (1913)"
+video = "PjesCUUinv0"
+video_source = "Daniel Baptist"
+ko_number = 150
+ko_title = "갈보리산 위에"
+ko_video = "DRiv07Lok3c"
+ko_video_source = "CTS - Topic"
+text = """
+1 On a hill far away stood an old rugged cross,
+the emblem of suffering and shame;
+and I love that old cross where the dearest and best
+for a world of lost sinners was slain.
+
+Refrain:
+So I'll cherish the old rugged cross,
+till my trophies at last I lay down;
+I will cling to the old rugged cross,
+and exchange it some day for a crown.
+
+2 O that old rugged cross, so despised by the world,
+has a wondrous attraction for me;
+for the dear Lamb of God left his glory above
+to bear it to dark Calvary. [Refrain]
+
+3 In that old rugged cross, stained with blood so divine,
+a wondrous beauty I see,
+for 'twas on that old cross Jesus suffered and died,
+to pardon and sanctify me. [Refrain]
+
+4 To that old rugged cross I will ever be true,
+its shame and reproach gladly bear;
+then he'll call me some day to my home far away,
+where his glory forever I'll share. [Refrain]
+"""
+
+["blessed_assurance_jesus_is_mine"]
+title = "Blessed Assurance"
+words = "Words: Fanny Crosby (1873)"
+video = "vaA2nqU3_Gg"
+video_source = "Daniel Baptist"
+ko_number = 288
+ko_title = "예수를 나의 구주 삼고"
+ko_video = "pG3j3hhEFps"
+ko_video_source = "CTS - Topic"
+text = """
+1 Blessed assurance, Jesus is mine!
+O, what a foretaste of glory divine!
+Heir of salvation, purchase of God,
+born of His Spirit, washed in His blood.
+
+Refrain:
+This is my story, this is my song,
+praising my Savior all the day long;
+this is my story, this is my song,
+praising my Savior all the day long.
+
+2 Perfect submission, perfect delight,
+visions of rapture now burst on my sight;
+angels descending, bring from above
+echoes of mercy, whispers of love. [Refrain]
+
+3 Perfect submission, all is at rest,
+I in my Savior am happy and blest;
+watching and waiting, looking above,
+filled with His goodness, lost in His love. [Refrain]
+"""
+
+["savior_like_a_shepherd_lead_us"]
+title = "Savior, Like a Shepherd Lead Us"
+video = "9gz7blJO61s"
+video_source = "A Cappella Hymns"
+ko_number = 569
+ko_title = "선한 목자 되신 우리 주"
+ko_video = "zGmdxuO8AF8"
+ko_video_source = "서울모테트합창단SeoulMotetChoir"
+text = """
+1 Savior, like a shepherd lead us,
+Much we need Thy tender care;
+In Thy pleasant pastures feed us,
+For our use Thy folds prepare:
+Blessèd Jesus, blessèd Jesus,
+Thou hast bought us, Thine we are;
+Blessèd Jesus, blessèd Jesus,
+Thou hast bought us, Thine we are.
+
+2 We are Thine, do Thou befriend us,
+Be the guardian of our way;
+Keep Thy flock, from sin defend us,
+Seek us when we go astray:
+Blessèd Jesus, blessèd Jesus,
+Hear, O hear us when we pray;
+Blessèd Jesus, blessèd Jesus,
+Hear, O hear us when we pray.
+
+3 Thou hast promised to receive us,
+Poor and sinful though we be;
+Thou hast mercy to relieve us,
+Grace to cleanse, and pow'r to free:
+Blessèd Jesus, blessèd Jesus,
+Early let us turn to Thee;
+Blessèd Jesus, blessèd Jesus,
+Early let us turn to Thee.
+
+4 Early let us seek Thy favor,
+Early let us do Thy will;
+Blessed Lord and only Savior,
+With Thy love our bosoms fill:
+Blessèd Jesus, blessèd Jesus,
+Thou hast loved us, love us still;
+Blessèd Jesus, blessèd Jesus,
+Thou hast loved us, love us still.
+"""
+
+["im_pressing_on_the_upward_way"]
+title = "Higher Ground"
+words = "Words: Johnson Oatman, Jr. (1898)"
+video = "9I0FokwlsFE"
+video_source = "A Cappella Hymns"
+ko_number = 491
+ko_title = "저 높은 곳을 향하여"
+ko_video = "NyuNGYbPda0"
+ko_video_source = "아이노스합창단"
+text = """
+1 I'm pressing on the upward way,
+New heights I'm gaining every day;
+Still praying as I onward bound,
+Lord, plant my feet on higher ground.
+
+Refrain:
+Lord, lift me up and let me stand,
+By faith, on Heaven's table land;
+A higher plane than I have found;
+Lord, plant my feet on higher ground.
+
+2 My heart has no desire to stay
+Where doubts arise and fears dismay;
+Tho' some may dwell where these abound,
+My pray'r, my aim is higher ground.
+
+3 I want to live above the world,
+Though Satan's darts at me are hurled;
+For faith has caught the joyful sound,
+The song of saints on higher ground.
+
+4 I want to scale the utmost height,
+And catch a gleam of glory bright;
+But still I'll pray till Heav'n I've found,
+Lord, lead me on to higher ground.
+"""
+
+["crown_him_with_many_crowns"]
+title = "Crown Him with Many Crowns"
+video = "zajvIGgFKKU"
+video_source = "Daniel Baptist"
+ko_number = 25
+ko_title = "면류관 벗어서"
+ko_video = "aZX1dahRgro"
+ko_video_source = "아이노스합창단"
+text = """
+1 Crown him with many crowns,
+the Lamb upon his throne.
+Hark! how the heavenly anthem drowns
+all music but its own.
+Awake, my soul, and sing
+of him who died for thee,
+and hail him as thy matchless king
+through all eternity.
+
+2 Crown him the Lord of life,
+who triumphed o'er the grave,
+and rose victorious in the strife
+for those he came to save;
+his glories now we sing
+who died and rose on high,
+who died eternal life to bring,
+and lives that death may die.
+
+3 Crown him the Lord of love;
+behold his hands and side,
+rich wounds, yet visible above,
+in beauty glorified;
+no angels in the sky
+can fully bear that sight,
+but downward bends their burning eye
+at mysteries so bright.
+
+4 Crown him the Lord of years,
+the potentate of time,
+creator of the rolling spheres,
+ineffably sublime.
+All hail, Redeemer, hail!
+for thou hast died for me;
+thy praise shall never, never fail
+throughout eternity.
+"""
+
+["my_jesus_i_love_thee_i_know_thou_art_mi"]
+title = "My Jesus, I Love Thee"
+video = "_rbHg0SPC40"
+video_source = "Daniel Baptist"
+ko_number = 315
+ko_title = "내 주 되신 주를 참 사랑하고"
+ko_video = "aShVtFePXDE"
+ko_video_source = "아이노스합창단"
+text = """
+1 My Jesus, I love thee, I know thou art mine;
+for thee all the follies of sin I resign;
+my gracious Redeemer, my Savior art thou;
+if ever I loved thee, my Jesus, 'tis now.
+
+2 I love thee because thou hast first loved me
+and purchased my pardon on Calvary's tree;
+I love thee for wearing the thorns on thy brow;
+if ever I loved thee, my Jesus, 'tis now.
+
+3 I'll love thee in life, I will love thee in death,
+and praise thee as long as thou lendest me breath,
+and say when the deathdew lies cold on my brow:
+If ever I loved thee, my Jesus, 'tis now.
+
+4 In mansions of glory and endless delight,
+I'll ever adore thee in heaven so bright;
+I'll sing with the glittering crown on my brow:
+If ever I loved thee, my Jesus, 'tis now.
+"""
+
+["break_thou_the_bread_of_life"]
+title = "Break Thou the Bread of Life"
+words = "Words: Mary A. Lathbury (1877)"
+video = "GZ1vykGwFvU"
+video_source = "Kaleb Brasee"
+ko_number = 198
+ko_title = "주 예수 해변서"
+ko_video = "gIZXbgfikGM"
+ko_video_source = "Beecompany 비컴퍼니"
+text = """
+1 Break now the bread of life, dear Lord, to me,
+as once you broke the loaves beside the sea.
+Beyond the sacred page I seek you, Lord;
+my spirit waits for you, O living Word.
+
+2 Bless your own word of truth, dear Lord, to me,
+as when you blessed the bread by Galilee.
+Then shall all bondage cease, all fetters fall;
+and I shall find my peace, my All in all!
+
+3 You are the bread of life, dear Lord, to me,
+your holy word the truth that rescues me.
+Give me to eat and live with you above;
+teach me to love your truth, for you are love.
+
+4 O send your Spirit now, dear Lord, to me,
+that he may touch my eyes and make me see.
+Show me the truth made plain within your Word,
+for in your book revealed I see you, Lord.
+"""
+
+["i_know_not_why_gods_wondrous_grace_to_me"]
+title = "I Know Whom I Have Believed"
+words = "Words: D. W. Whittle (1883)"
+video = "4v6n72WNcHQ"
+video_source = "Daniel Baptist"
+ko_number = 310
+ko_title = "아 하나님의 은혜로"
+ko_video = "4sc5-Ssmhc8"
+ko_video_source = "아이노스합창단"
+text = """
+1 I know not why God's wondrous grace
+to me He hath made known,
+nor why, unworthy, Christ in love
+redeemed me for His own.
+
+Refrain:
+But "I know whom I have believed,
+and am persuaded that He is able
+to keep that which I've committed
+unto Him against that day."
+
+2 I know not how this saving faith
+to me He did impart,
+nor how believing in His Word
+wrought peace within my heart. [Refrain]
+
+3 I know not how the Spirit moves,
+convicting men of sin,
+revealing Jesus through the Word,
+creating faith in Him. [Refrain]
+
+4 I know not when my Lord may come,
+at night or noonday fair,
+nor if I'll walk the vale with Him,
+or "meet Him in the air." [Refrain]
+"""
+
+["when_we_walk_with_the_lord"]
+title = "Trust and Obey"
+words = "Words: John H. Sammis (1887)"
+video = "n4U-yx6cFb0"
+video_source = "A Cappella Hymns"
+ko_number = 449
+ko_title = "예수 따라가며"
+ko_video = "gDYv-uZdUkw"
+ko_video_source = "CTS - Topic"
+text = """
+1 When we walk with the Lord
+in the light of his word,
+what a glory he sheds on our way!
+While we do his good will,
+he abides with us still,
+and with all who will trust and obey.
+
+Refrain:
+Trust and obey, for there's no other way
+to be happy in Jesus, but to trust and obey.
+
+2 Not a burden we bear,
+not a sorrow we share,
+but our toil he doth richly repay;
+not a grief or a loss,
+not a frown or a cross,
+but is blest if we trust and obey. [Refrain]
+
+3 But we never can prove
+the delights of his love
+until all on the altar we lay;
+for the favor he shows,
+for the joy he bestows,
+are for them who will trust and obey. [Refrain]
+
+4 Then in fellowship sweet
+we will sit at his feet,
+or we'll walk by his side in the way;
+what he says we will do,
+where he sends we will go;
+never fear, only trust and obey. [Refrain]
+"""
+
+["i_love_thy_kingdom_lord"]
+title = "I Love Thy Kingdom, Lord"
+video = "oAgygGKeKgI"
+video_source = "Panoplyimaging"
+ko_number = 208
+ko_title = "내 주의 나라와"
+ko_video = "dZOeWxWiJfA"
+ko_video_source = "CTS - Topic"
+text = """
+1 I love Thy kingdom, Lord,
+the house of Thine abode,
+the church our blest Redeemer saved
+with His own precious blood.
+
+2 I love Thy church, O God!
+Her walls before Thee stand,
+dear as the apple of Thine eye
+and graven on Thy hand.
+
+3 For her my tears shall fall;
+for her my prayers ascend;
+to her my cares and toils be giv'n,
+till toils and cares shall end.
+
+4 Beyond my highest joy
+I prize her heav'nly ways,
+her sweet communion, solemn vows,
+her hymns of love and praise.
+
+5 Sure as Thy truth shall last,
+to Zion shall be giv'n
+the brightest glories earth can yield,
+and brighter bliss of heav'n.
+"""
+
+["come_ye_thankful_people_come"]
+title = "Come, Ye Thankful People, Come"
+words = "Words: Henry Alford (1844)"
+video = "5FqdCskC0QE"
+video_source = "Chet Valley Hymns and Songs"
+ko_number = 587
+ko_title = "감사하는 성도여"
+ko_video = "LdLnz4nbUNI"
+ko_video_source = "아이노스합창단"
+text = """
+1 Come, ye thankful people, come,
+Raise the song of harvest home!
+All is safely gathered in
+Ere the winter storms begin.
+God, our Maker, doth provide
+For our wants to be supplied.
+Come to God's own temple, come,
+Raise the song of harvest home.
+
+2 We ourselves are God's own field,
+Fruit unto His praise to yield;
+Wheat and tares together sown,
+Unto joy or sorrow grown.
+First the blade, and then the ear,
+Then the full corn shall appear;
+Lord of harvest, grant that we
+Wholesome grain and pure may be.
+
+3 For the Lord our God shall come,
+And shall take His harvest home;
+From His field shall purge away
+All that doth offend that day.
+Give His angels charge at last
+In the fire the tares to cast;
+But the fruitful ears to store
+In His garner evermore.
+
+4 Even so, Lord, quickly come,
+Bring Thy final harvest home;
+Gather Thou Thy people in,
+Free from sorrow, free from sin.
+There, forever purified,
+In Thy presence to abide;
+Come, with all Thine angels, come,
+Raise the glorious harvest home.
+"""
+
+["o_word_of_god_incarnate"]
+title = "O Word of God Incarnate"
+words = "Words: William Walsham How (1867)"
+video = "9orgFb89DeE"
+video_source = "Kaleb Brasee"
+ko_number = 201
+ko_title = "참 사람 되신 말씀"
+ko_video = "Sw-SMHibOgk"
+ko_video_source = "CTS - Topic"
+text = """
+1 O Word of God incarnate,
+O Wisdom from on high,
+O Truth, unchanged, unchanging,
+O Light of our dark sky,
+we praise Thee for the radiance
+that from the hallowed page,
+a lantern to our footsteps,
+shines on from age to age.
+
+2 The church from her dear Master
+received the gift divine,
+and still that light she lifteth
+o'er all the earth to shine.
+It is the golden casket,
+where gems of truth are stored;
+it is the heav'n-drawn picture
+Of Christ, the living Word.
+
+3 It floateth like a banner
+before God's host unfurled;
+it shineth like a beacon
+above the darkling world.
+It is the chart and compass
+that o'er life's surging sea,
+'mid mists and rocks and quicksands,
+still guides, O Christ, to Thee.
+
+4 O make Thy Church, dear Savior,
+a lamp of burnished gold,
+to bear before the nations
+Thy true light as of old.
+O teach Thy wand'ring pilgrims
+by this, their path to trace,
+'til, clouds and darkness ended,
+they see Thee face to face.
+"""
+
+["there_shall_be_showers_of_blessing_this"]
+title = "Showers of Blessing"
+words = "Words: D. W. Whittle (1883)"
+video = "74w-rCjSv1c"
+video_source = "Daniel Baptist"
+ko_number = 183
+ko_title = "빈 들에 마른 풀같이"
+ko_video = "E7LElPCcJ4s"
+ko_video_source = "아이노스합창단"
+text = """
+1 There shall be showers of blessing:
+This is the promise of love;
+There shall be seasons refreshing,
+Sent from the Savior above.
+
+Refrain:
+Showers of blessing,
+Showers of blessing we need:
+Mercy-drops round us are falling,
+But for the showers we plead.
+
+2 There shall be showers of blessing,
+Precious reviving again;
+Over the hills and the valleys,
+Sound of abundance of rain. [Refrain]
+
+3 There shall be showers of blessing:
+Send them upon us, O Lord;
+Grant to us now a refreshing,
+Come and now honor Thy Word. [Refrain]
+
+4 There shall be showers of blessing:
+Oh, that today they might fall,
+Now as to God we're confessing,
+Now as on Jesus we call! [Refrain]
+"""
+
+["softly_and_tenderly_jesus_is_calling"]
+title = "Softly and Tenderly"
+words = "Words: Will L. Thompson (1880)"
+video = "NYjG-zUAIgw"
+video_source = "South Main Chapel & Mercy Center"
+ko_number = 528
+ko_title = "예수가 우리를 부르는 소리"
+ko_video = "k7QBguDxzQ4"
+ko_video_source = "아이노스합창단"
+text = """
+1 Softly and tenderly Jesus is calling,
+calling for you and for me;
+see, on the portals he's waiting and watching,
+watching for you and for me.
+
+Refrain:
+Come home, come home;
+you who are weary come home;
+earnestly, tenderly, Jesus is calling,
+calling, O sinner, come home!
+
+2 Why should we tarry when Jesus is pleading,
+pleading for you and for me?
+Why should we linger and heed not his mercies,
+mercies for you and for me? [Refrain]
+
+3 Time is now fleeting, the moments are passing,
+passing from you and from me;
+shadows are gathering, deathbeds are coming,
+coming for you and for me. [Refrain]
+
+4 O for the wonderful love he has promised,
+promised for you and for me!
+Though we have sinned, he has mercy and pardon,
+pardon for you and for me. [Refrain]
+"""
+
+["what_a_fellowship_what_a_joy_divine"]
+title = "Leaning on the Everlasting Arms"
+words = "Words: E. A. Hoffman (1887)"
+video = "8QPUeg9KLok"
+video_source = "Daniel Baptist"
+ko_number = 405
+ko_title = "주의 친절한 팔에 안기세"
+ko_video = "4YWnZOUWoEg"
+ko_video_source = "아이노스합창단"
+text = """
+1 What a fellowship, what a joy divine,
+leaning on the everlasting arms;
+what a blessedness, what a peace is mine,
+leaning on the everlasting arms.
+
+Refrain:
+Leaning, leaning,
+safe and secure from all alarms;
+leaning, leaning,
+leaning on the everlasting arms.
+
+2 O how sweet to walk in this pilgrim way,
+leaning on the everlasting arms;
+O how bright the path grows from day to day,
+leaning on the everlasting arms. [Refrain]
+
+3 What have I to dread, what have I to fear,
+leaning on the everlasting arms?
+I have blessed peace with my Lord so near,
+leaning on the everlasting arms. [Refrain]
+"""
+
+["blest_be_the_tie_that_binds"]
+title = "Blest Be the Tie That Binds"
+words = "Words: John Fawcett (1782)"
+video = "6xYTkrCp_O8"
+video_source = "Panoplyimaging"
+ko_number = 221
+ko_title = "주 믿는 형제들"
+ko_video = "Xi8gTyk0kfQ"
+ko_video_source = "방주의 은혜"
+text = """
+1 Blest be the tie that binds
+our hearts in Christian love;
+the fellowship of kindred minds
+is like to that above.
+
+2 Before our Father's throne
+we pour our ardent prayers;
+our fears, our hopes, our aims are one,
+our comforts and our cares.
+
+3 We share our mutual woes,
+our mutual burdens bear,
+and often for each other flows
+the sympathizing tear.
+
+4 When we are called to part,
+it gives us inward pain;
+but we shall still be joined in heart,
+and hope to meet again.
+
+5 This glorious hope revives
+our courage by the way;
+while each in expectation lives
+and waits to see the day.
+
+6 From sorrow, toil, and pain,
+and sin, we shall be free;
+and perfect love and friendship reign
+through all eternity.
+"""
+
+["o_master_let_me_walk_with_thee"]
+title = "O Master, Let Me Walk with Thee"
+words = "Words: Washington Gladden (1879)"
+video = "-CCX5sChezQ"
+video_source = "Panoplyimaging"
+ko_number = 212
+ko_title = "겸손히 주를 섬길 때"
+ko_video = "mW_LYt6MJkg"
+ko_video_source = "CTS - Topic"
+text = """
+1 O Master, let me walk with thee
+In lowly paths of service free;
+Tell me thy secret; help me bear
+The strain of toil, the fret of care.
+
+2 Help me the slow of heart to move
+By some clear, winning word of love;
+Teach me the wayward feet to stay,
+And guide them in the homeward way.
+
+3 Teach me thy patience; still with thee
+In closer, dearer company,
+In work that keeps faith sweet and strong,
+In trust that triumphs over wrong:
+
+4 In hope that sends a shining ray
+Far down the future's broadening way;
+In peace that only thou canst give,
+With thee, O Master, let me live.
+"""
+
+["the_love_of_god_is_greater_far"]
+title = "The Love of God"
+words = "Words: Frederick M. Lehman (1917)"
+video = "jNDAShYIUuY"
+video_source = "Daniel Baptist"
+ko_number = 304
+ko_title = "그 크신 하나님의 사랑"
+ko_video = "kADGseh6bs0"
+ko_video_source = "아이노스합창단"
+text = """
+1 The love of God is greater far
+than tongue or pen can ever tell;
+it goes beyond the highest star,
+and reaches to the lowest hell;
+the guilty pair, bowed down with care,
+God gave His Son to win;
+His erring child He reconciled,
+and pardoned from his sin.
+
+Refrain:
+O love of God, how rich and pure!
+How measureless and strong!
+It shall forevermore endure:
+the saints’ and angels’ song!
+
+2 When years of time shall pass away
+and earthly thrones and kingdoms fall,
+when men who here refuse to pray,
+on rocks and hills and mountains call,
+God’s love so pure shall still endure,
+all measureless and strong;
+redeeming grace to Adam's race—
+the saints’ and angels’ song. [Refrain]
+
+3 Could we with ink the ocean fill
+and were the skies of parchment made,
+were ev’ry stalk on earth a quill
+and ev’ry man a scribe by trade,
+to write the love of God above
+would drain the ocean dry;
+nor could the scroll contain the whole,
+tho' stretched from sky to sky. [Refrain]
+"""
+
+["encamped_along_the_hills_of_light"]
+title = "Faith Is the Victory"
+words = "Words: John Henry Yates (1891)"
+video = "oH-CPVTXy1E"
+video_source = "Daniel Baptist"
+ko_number = 357
+ko_title = "주 믿는 사람 일어나"
+ko_video = "XFg669zJCo0"
+ko_video_source = "CTS - Topic"
+text = """
+1 Encamped along the hills of light,
+Ye Christian soldiers, rise
+And press the battle ere the night
+Shall veil the glowing skies.
+Against the foe in vales below
+Let all our strength be hurled;
+Faith is the victory, we know,
+That overcomes the world.
+
+Chorus:
+Faith is the victory! (Faith is the victory!)
+Faith is the victory! (Faith is the victory!)
+Oh, glorious victory
+That overcomes the world.
+
+2 His banner over us is love,
+Our sword the Word of God;
+We tread the road the saints above
+With shouts of triumph trod.
+By faith they, like a whirlwind's breath,
+Swept on o'er ev'ry field;
+The faith by which they conquered death
+Is still our shining shield. [Chorus]
+
+3 To him who overcomes the foe
+White raiment shall be giv'n;
+Before the angels he shall know
+His name confessed in heav'n.
+Then onward from the hills of light,
+Our hearts with love aflame;
+We'll vanquish all the hosts of night
+In Jesus' conq'ring name. [Chorus]
+"""
+
+["christ_the_lord_is_risen_today_wesley"]
+title = "Christ the Lord Is Risen Today"
+words = "Words: Charles Wesley (1739)"
+video = "H4diEAJPTZY"
+video_source = "Daniel Baptist"
+ko_number = 164
+ko_title = "예수 부활했으니"
+ko_video = "eiRIWKAsqIw"
+ko_video_source = "아이노스합창단"
+text = """
+1 Christ the Lord is risen today, Alleluia!
+Earth and heaven in chorus say, Alleluia!
+Raise your joys and triumphs high, Alleluia!
+Sing, ye heavens, and earth reply, Alleluia!
+
+2 Love's redeeming work is done, Alleluia!
+Fought the fight, the battle won, Alleluia!
+Death in vain forbids him rise, Alleluia!
+Christ has opened paradise, Alleluia!
+
+3 Lives again our glorious King, Alleluia!
+Where, O death, is now thy sting? Alleluia!
+Once he died our souls to save, Alleluia!
+Where's thy victory, boasting grave? Alleluia!
+
+4 Soar we now where Christ has led, Alleluia!
+Following our exalted Head, Alleluia!
+Made like him, like him we rise, Alleluia!
+Ours the cross, the grave, the skies, Alleluia!
+
+5 Hail the Lord of earth and heaven, Alleluia!
+Praise to thee by both be given, Alleluia!
+Thee we greet triumphant now, Alleluia!
+Hail the Resurrection, thou, Alleluia!
+
+6 King of glory, soul of bliss, Alleluia!
+Everlasting life is this, Alleluia!
+Thee to know, thy power to prove, Alleluia!
+Thus to sing, and thus to love, Alleluia!
+"""
+
+["when_the_trumpet_of_the_lord_shall_black"]
+title = "When the Roll Is Called Up Yonder"
+words = "Words: James M. Black (1893)"
+video = "JteXuQXjFMY"
+video_source = "A Cappella Hymns"
+ko_number = 180
+ko_title = "하나님의 나팔 소리"
+ko_video = "0WVu-g-JfOM"
+ko_video_source = "CTS - Topic"
+text = """
+1 When the trumpet of the Lord shall sound,
+and time shall be no more,
+and the morning breaks, eternal, bright and fair;
+When the saved of earth shall gather
+over on the other shore,
+and the roll is called up yonder,
+I'll be there.
+
+Refrain:
+When the roll is called up yonder,
+When the roll is called up yonder,
+When the roll is called up yonder,
+When the roll is called up yonder, I'll be there.
+
+2 On that bright and cloudless morning
+when the dead in Christ shall rise,
+and the glory of His resurrection share;
+When His chosen ones shall gather
+to their home beyond the skies,
+And the roll is called up yonder,
+I'll be there. [Refrain]
+
+3 Let us labor for the Master
+from the dawn till setting sun;
+let us talk of all His wondrous love and care.
+Then when all of life is over,
+and our work on earth is done,
+and the roll is called up yonder,
+I'll be there. [Refrain]
+"""
