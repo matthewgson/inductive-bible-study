@@ -1015,6 +1015,9 @@ button, .button, select, input { font: inherit; color: inherit; }
   border: 0;
   background: #fff;
 }
+/* bskorea.or.kr: only its text column. The page is wider than the pane by the width of its
+   right-hand sidebar (search, maps, news), which then falls outside the pane. */
+.bible-view.bsk iframe { width: calc(100% / var(--bible-zoom) + 356px); }
 /* Bible Gateway has no dark theme; invert it so the pane matches. */
 .dark .bible-view, .dark .bible-view iframe { background: #111; }
 .dark .bible-view iframe { filter: invert(.9) hue-rotate(180deg) sepia(.2); }

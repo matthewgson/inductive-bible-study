@@ -93,7 +93,7 @@
               <li>${t("Your notes, progress and settings follow you to every device.", "노트와 진행 상황, 설정이 모든 기기에서 함께합니다.")}</li>
               <li>${t("They are stored in a <strong>Inductive Notes</strong> folder in <em>your</em> Drive, never on this site's server.", "<em>내</em> 드라이브의 <strong>Inductive Notes</strong> 폴더에 저장되며, 이 사이트의 서버에는 저장되지 않습니다.")}</li>
               <li>${t("The site can only see the files it creates, nothing else in your Drive.", "이 사이트는 자신이 만든 파일만 볼 수 있고, 드라이브의 다른 파일은 볼 수 없습니다.")}</li>
-              <li><a href="${document.querySelector(".brand").getAttribute("href")}privacy/">${t("Privacy policy", "개인정보 처리방침")}</a></li>
+              <li><a href="${document.querySelector('meta[name="privacy-url"]').content}">${t("Privacy policy", "개인정보 처리방침")}</a></li>
             </ul>
           </div>
           <button type="button" class="google-btn" data-act="signin">${sync.googleIcon}<span>${t("Sign in with Google", "Google로 로그인")}</span></button>

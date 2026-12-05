@@ -89,6 +89,8 @@
     refInput.value = display(ref);
     const u = urls(ref, versionSelect.value);
     if (!u) return;
+    // The Korean Bible Society page has a search sidebar on its right; the pane trims it off.
+    frame.parentElement.classList.toggle("bsk", site() === "bskorea");
     if (frame.src !== u.frame) frame.src = u.frame;
     openLink.href = u.open;
     openLink.title = site() === "bskorea" ? t("Open on the Korean Bible Society site", "대한성서공회 사이트에서 열기") : t("Open in Bible Gateway", "Bible Gateway에서 열기");

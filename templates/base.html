@@ -10,6 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
   <meta name="theme-color" content="#fbf8f1">
+  <meta name="privacy-url" content="{{ get_url(path='@/privacy.md') }}">
   <meta name="google-client-id" content="{{ config.extra.google_client_id | default(value='') }}">
   <title>{% block title %}{{ config.title }}: {{ config.extra.subtitle }}{% endblock %}</title>
   <meta name="title-ko" content="{% block title_ko %}{{ config.title }}: {{ config.extra.subtitle_ko }}{% endblock %}">
@@ -37,7 +38,6 @@
         <a href="{{ get_url(path='/') }}" data-nav="library"><span class="ui-en">Library</span><span class="ui-ko">서재</span></a>
         <a href="{{ get_url(path='@/about.md') }}" data-nav="about"><span class="ui-en">About</span><span class="ui-ko">소개</span></a>
       </nav>
-      <a class="topbar-link hide-sm" href="{{ config.extra.hymnal_url }}" target="_blank" rel="noopener"><span class="ui-en">Hymnal</span><span class="ui-ko">찬송가</span> ↗</a>
       <a class="icon-btn" href="{{ get_url(path='@/settings.md') }}" title="Settings" aria-label="Settings" data-ko-title="설정" data-ko-aria-label="설정">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
