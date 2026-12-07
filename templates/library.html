@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Library · {{ config.title }}{% endblock %}
+{% block title_ko %}서재 · {{ config.title }}{% endblock %}
+{% block body_class %}home library-page{% endblock %}
+
+{% block content %}
+{% include "partials/bookcase.html" %}
+{% include "partials/search.html" %}
+{% endblock %}

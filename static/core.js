@@ -103,6 +103,7 @@
       change((d) => { (d.notes[page] ||= {})[q] = { v: text, t: now() }; }, "notes");
     },
     allNotes: () => doc.notes,
+    allDone: () => doc.done,
     // When a study's questions are regrouped (front matter questions_version and question_map),
     // move the reader's notes once: new "Question i" gets the notes of the old questions it was
     // made from; notes of questions that were cut are kept, joined to the nearest new question.
@@ -178,6 +179,7 @@
   function setStatus(s, text = "") {
     status = s;
     statusText = text;
+    document.documentElement.classList.toggle("signed-in", !!account);
     emit("status", { status, text });
     renderAccount();
   }

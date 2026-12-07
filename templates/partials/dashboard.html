@@ -1,0 +1,41 @@
+{# The reader's dashboard: dashboard.js fills it from their notes (this browser, synced with
+   their Google Drive) and from the list of studies (/toc/). #}
+<section class="dash" id="dashboard" data-toc="{{ get_url(path='@/toc.md') }}" data-root="{{ get_url(path='/') }}" aria-labelledby="dash-hello">
+  <header class="dash-head">
+    <p class="eyebrow" id="dash-date"></p>
+    <h1 id="dash-hello"><span class="ui-en">Welcome</span><span class="ui-ko">환영합니다</span></h1>
+    <p class="dash-sync" id="dash-sync"></p>
+  </header>
+
+  <a class="dash-continue" id="dash-continue" hidden href="#">
+    <span class="dc-label"><span class="ui-en">Continue where you left off</span><span class="ui-ko">이어서 공부하기</span></span>
+    <span class="dc-title"></span>
+    <span class="dc-meta"></span>
+    <span class="dc-progress"><span class="bar"><span></span></span><span class="dc-count"></span></span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+  <div class="dash-start" id="dash-start" hidden>
+    <p><span class="ui-en">Choose a book in the library and open its first study. Your notes, progress and finished studies will gather here.</span><span class="ui-ko">서재에서 책을 골라 첫 공부를 열어 보세요. 노트와 진행 상황, 마친 공부가 이곳에 모입니다.</span></p>
+    <a class="dash-button" href="{{ get_url(path='@/library.md') }}"><span class="ui-en">Go to the library</span><span class="ui-ko">서재로 가기</span> →</a>
+  </div>
+
+  <dl class="dash-stats" aria-label="Your study at a glance" data-ko-aria-label="한눈에 보는 내 공부">
+    <div class="stat"><dt><span class="ui-en">Studies completed</span><span class="ui-ko">마친 공부</span></dt><dd data-stat="done">0</dd></div>
+    <div class="stat"><dt><span class="ui-en">In progress</span><span class="ui-ko">진행 중</span></dt><dd data-stat="open">0</dd></div>
+    <div class="stat"><dt><span class="ui-en">Answers written</span><span class="ui-ko">쓴 답</span></dt><dd data-stat="answers">0</dd></div>
+    <div class="stat stat-week"><dt><span class="ui-en">This week</span><span class="ui-ko">이번 주</span></dt><dd data-stat="week">0</dd><ol class="week" id="dash-week" aria-hidden="true"></ol></div>
+  </dl>
+
+  <div class="dash-grid">
+    <section class="block dash-books-block">
+      <h2 class="block-title"><span class="ui-en">Your books</span><span class="ui-ko">내 책</span></h2>
+      <ol class="dash-books" id="dash-books"></ol>
+      <p class="dash-empty" id="dash-books-empty" hidden><span class="ui-en">Books you study will appear here, with how far you have come.</span><span class="ui-ko">공부하는 책이 진행 상황과 함께 여기에 나타납니다.</span></p>
+    </section>
+    <section class="block dash-notes-block">
+      <h2 class="block-title"><span class="ui-en">Recent notes</span><span class="ui-ko">최근 노트</span></h2>
+      <ol class="dash-notes" id="dash-notes"></ol>
+      <p class="dash-empty" id="dash-notes-empty" hidden><span class="ui-en">What you write under the questions will appear here.</span><span class="ui-ko">질문 아래에 쓴 노트가 여기에 나타납니다.</span></p>
+    </section>
+  </div>
+</section>

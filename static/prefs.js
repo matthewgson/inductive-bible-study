@@ -68,6 +68,9 @@
   // Menus, buttons and labels: Korean when the study text is Korean; in "both", by region.
   const ui = (s = settings()) => { const l = lang(s); return l === "both" ? region() : l; };
   // For text built in scripts: t("Saved", "저장됨").
+  // A reader signed in to Google gets the dashboard as their home page (index.html).
+  try { if (localStorage.getItem("bible-study:account")) document.documentElement.classList.add("signed-in"); } catch {}
+
   const t = (en, ko) => (document.documentElement.dataset.ui === "ko" ? ko : en);
 
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");

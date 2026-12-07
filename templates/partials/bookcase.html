@@ -1,0 +1,90 @@
+{# The library bookcase and "Now studying"; used by the home page (signed out) and /library/. #}
+{% set section = get_section(path="_index.md") %}
+{% set canon = load_data(path="books.toml") %}
+{% set_global vol = 0 %}
+{# The library: one bookcase, two bays (Old and New Testament), holding the 66 books as a
+   matched set of volumes. site.js sizes it to the window and packs each shelf full; a
+   volume's thickness follows its number of chapters. #}
+<section class="bookcase" id="bookcase" aria-label="The books of the Bible">
+  <header class="crown">
+    <p class="crown-hint"><span class="ui-en">Take a volume from the shelf</span><span class="ui-ko">책장에서 한 권을 꺼내 보세요</span></p>
+    <div class="crown-name">
+      <h1 class="crown-title">{{ config.title }}</h1>
+      <p class="crown-sub"><span><span class="ui-en">{{ config.extra.subtitle }}</span><span class="ui-ko">{{ config.extra.subtitle_ko }}</span></span></p>
+    </div>
+    <a class="crown-continue" id="continue" hidden href="#">
+      <span class="cl"><span class="ui-en">Continue</span><span class="ui-ko">이어서 공부하기</span></span>
+      <span class="continue-title"></span>
+      <span class="continue-meta"></span>
+      <span class="continue-progress progress-line"></span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <div class="bays">
+    {% for testament in canon.testament %}
+    {% if not loop.first %}<div class="stile" aria-hidden="true"></div>{% endif %}
+    <div class="bay" data-testament="{% if loop.first %}ot{% else %}nt{% endif %}">
+      <div class="frieze"><span><span class="ui-en">{{ testament.name }}</span><span class="ui-ko">{{ testament.ko }}</span></span></div>
+      <span class="fixture" aria-hidden="true"></span>
+      <span class="light" aria-hidden="true"></span>
+      <div class="shelves">
+        {% for group in testament.group %}
+        {% for b in group.books %}
+        {% set_global vol = vol + 1 %}
+        {% set path = b.s ~ "/_index.md" %}
+        {% if b.c > 60 %}{% set cc = 60 %}{% else %}{% set cc = b.c %}{% endif %}
+        {% set jl = vol * 37 % 7 - 3 %}
+        {% set jh = vol * 53 % 9 - 4 %}
+        {% set vars = "--jl:" ~ jl ~ ";--jh:" ~ jh %}
+        <span class="slot" data-w="{{ 17 + cc * 0.5 }}">
+          <span class="drop" aria-hidden="true"></span>
+          {% if loop.first %}<span class="holder"><span><span class="ui-en">{{ group.name }}</span><span class="ui-ko">{{ group.ko }}</span></span></span>{% endif %}
+          {% if path in section.subsections %}
+          {% set bk = get_section(path=path) %}
+          {% set_global studies = 0 %}
+          {% for sp in bk.subsections %}{% set sr = get_section(path=sp) %}{% set_global studies = studies + sr.pages | length %}{% endfor %}
+          <a class="book bound" href="{{ get_url(path='@/' ~ path) }}" style="{{ vars }}" data-group="{{ group.name }}" data-vol="{{ vol }}"
+             data-name="{{ b.n }}" data-meta="{{ testament.name }} · {{ group.name }} · {{ b.c }} chapter{% if b.c != 1 %}s{% endif %}"
+             data-studies="{{ studies }} stud{% if studies == 1 %}y{% else %}ies{% endif %}"
+             data-name-ko="{{ b.k }}" data-meta-ko="{{ testament.ko }} · {{ group.ko }} · {{ b.c }}장" data-studies-ko="공부 {{ studies }}과">
+          {% else %}
+          <span class="book" tabindex="0" style="{{ vars }}" data-group="{{ group.name }}" data-vol="{{ vol }}"
+                data-name="{{ b.n }}" data-meta="{{ testament.name }} · {{ group.name }} · {{ b.c }} chapter{% if b.c != 1 %}s{% endif %}"
+                data-name-ko="{{ b.k }}" data-meta-ko="{{ testament.ko }} · {{ group.ko }} · {{ b.c }}장">
+          {% endif %}
+            <span class="bands" aria-hidden="true"></span>
+            <span class="fleuron" aria-hidden="true"></span>
+            <span class="label"><span class="t ui-en">{{ b.n }}</span><span class="t ui-ko" lang="ko">{{ b.k }}</span></span>
+            <span class="vol" aria-hidden="true"></span>
+            {% if path in section.subsections %}<span class="ribbon" aria-hidden="true"></span>{% endif %}
+          {% if path in section.subsections %}</a>{% else %}</span>{% endif %}
+        </span>
+        {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="plinth" aria-hidden="true"></div>
+  <canvas class="motes" aria-hidden="true"></canvas>
+  <span class="glow" aria-hidden="true"></span>
+</section>
+<noscript><style>.bookcase { opacity: 1 !important; }</style></noscript>
+<div class="book-tip" id="book-tip" role="status" aria-live="polite" hidden></div>
+
+<div class="home-main home-lower">
+  {% for book_path in section.subsections %}
+  {% set book = get_section(path=book_path) %}
+  {% for series_path in book.subsections %}
+  {% set series = get_section(path=series_path) %}
+  {% if series.extra.status == "current" %}
+  <section class="block">
+    <h2 class="block-title"><span class="ui-en">Now studying</span><span class="ui-ko">지금 공부하는 책</span></h2>
+    {% include "partials/series_card.html" %}
+  </section>
+  {% endif %}
+  {% endfor %}
+  {% endfor %}
+
+</div>

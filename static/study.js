@@ -25,6 +25,7 @@
 
   // Remembered for "Continue where you left off" on the home page.
   data.setLast({ url: location.pathname, key: pageKey, title, titleKo,
+    questions: [...document.querySelectorAll("#tab-questions h2")].filter((h) => /^Question\b/.test(h.textContent.trim())).length,
     meta: eyebrow + " · " + textIn(passageEl, "en"), metaKo: textIn(head.querySelector(".eyebrow"), "ko") + " · " + textIn(passageEl, "ko") });
 
   // ---- Bible pane ----------------------------------------------------------

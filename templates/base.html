@@ -35,7 +35,8 @@
     <nav class="crumbs">{% block crumbs %}{% endblock %}</nav>
     <div class="topbar-end">
       <nav class="site-nav" aria-label="Site" data-ko-aria-label="사이트">
-        <a href="{{ get_url(path='/') }}" data-nav="library"><span class="ui-en">Library</span><span class="ui-ko">서재</span></a>
+        <a href="{{ get_url(path='@/dashboard.md') }}" data-nav="dashboard"><span class="ui-en">Dashboard</span><span class="ui-ko">내 공부</span></a>
+        <a href="{{ get_url(path='@/library.md') }}" data-nav="library"><span class="ui-en">Library</span><span class="ui-ko">서재</span></a>
         <a href="{{ get_url(path='@/about.md') }}" data-nav="about"><span class="ui-en">About</span><span class="ui-ko">소개</span></a>
       </nav>
       <a class="icon-btn" href="{{ get_url(path='@/settings.md') }}" title="Settings" aria-label="Settings" data-ko-title="설정" data-ko-aria-label="설정">

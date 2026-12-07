@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · {{ config.title }}{% endblock %}
+{% block title_ko %}내 공부 · {{ config.title }}{% endblock %}
+{% block body_class %}dash-page{% endblock %}
+
+{% block content %}
+{% include "partials/dashboard.html" %}
+<main>{% include "partials/search.html" %}</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ get_url(path='site.js', cachebust=true) }}"></script>
+<script src="{{ get_url(path='dashboard.js', cachebust=true) }}"></script>
+{% endblock %}

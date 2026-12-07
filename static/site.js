@@ -243,13 +243,14 @@
   const ctx = canvas && canvas.getContext("2d");
   const glowEl = bookcase && bookcase.querySelector(".glow");
   let W = 0, H = 0, dpr = 1, motes = [], cones = [], sprite = null;
+  const drawn = [];
   const glow = { x: 0, y: 0, tx: 0, ty: 0, on: false };
   let visible = true;
 
   function sizeMotes() {
     if (!ctx) return;
     const r = bookcase.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = 1;   // the dust is soft sprites; full-resolution would only cost fill rate
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
@@ -290,7 +291,9 @@
   }
   function drawMotes(dt, t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    // Clear only where dust was drawn last frame, not the whole canvas.
+    for (const r of drawn) ctx.clearRect(r[0], r[1], r[2], r[2]);
+    drawn.length = 0;
     ctx.globalCompositeOperation = "lighter";
     for (const m of motes) {
       m.x += (m.vx + Math.sin(t * 0.37 + m.ph) * 5) * dt;
@@ -303,14 +306,34 @@
       ctx.globalAlpha = Math.min(1, I * (0.35 + 0.65 * tw * tw));
       const size = m.r * 5;
       ctx.drawImage(sprite, m.x - size / 2, m.y - size / 2, size, size);
+      drawn.push([Math.floor(m.x - size / 2) - 1, Math.floor(m.y - size / 2) - 1, Math.ceil(size) + 2]);
     }
     ctx.globalAlpha = 1;
   }
 
   // -- the frame loop: runs while anything moves, or while the dust is in view --
 
-  let raf = 0, last = 0;
-  const ambient = () => visible && !document.hidden && !still.matches && !!ctx;
+  let raf = 0, last = 0, dustAt = 0;
+  const ambient = () => visible && !document.hidden && !still.matches && !!ctx && !bookcase.classList.contains("lite");
+
+  // If this browser cannot keep up (many slow frames while something moves), drop the
+  // ambient effects for the rest of the visit; the volumes themselves keep their motion.
+  const LITE_KEY = "bible-study:lite";
+  let slow = 0, frames = 0;
+  try { if (sessionStorage.getItem(LITE_KEY)) bookcase?.classList.add("lite"); } catch {}
+  function watch(dt) {
+    if (bookcase.classList.contains("lite") || document.hidden) return;
+    frames++;
+    if (dt > 0.034) slow++;
+    if (frames >= 90) {
+      if (slow / frames > 0.25) {
+        bookcase.classList.add("lite");
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        try { sessionStorage.setItem(LITE_KEY, "1"); } catch {}
+      }
+      frames = slow = 0;
+    }
+  }
   function kick() {
     if (raf || !bookcase) return;
     last = performance.now();
@@ -318,9 +341,11 @@
   }
   function frame(now) {
     raf = 0;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const raw = (now - last) / 1000;
+    const dt = Math.min(0.05, raw);
     last = now;
     let busy = false;
+    if (states.size) watch(raw);
 
     for (const [book, s] of states) {
       step(s.p, dt);
@@ -335,7 +360,8 @@
       glowEl.style.transform = `translate3d(${glow.x.toFixed(1)}px,${glow.y.toFixed(1)}px,0)`;
       if (Math.abs(glow.tx - glow.x) + Math.abs(glow.ty - glow.y) > 0.3) busy = true;
     }
-    if (ambient()) { drawMotes(dt, now / 1000); busy = true; }
+    // The dust drifts slowly, so 30 frames a second is plenty for it.
+    if (ambient()) { if (now - dustAt > 31) { drawMotes(Math.min(0.1, (now - dustAt) / 1000), now / 1000); dustAt = now; } busy = true; }
     if (busy) raf = requestAnimationFrame(frame);
   }
 
@@ -375,9 +401,15 @@
     let t;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(layoutLibrary, 80); });
 
+    // The case's position, measured once per entry/scroll/resize rather than on every move.
+    let rect = null;
+    const forget = () => { rect = null; };
+    window.addEventListener("scroll", forget, { passive: true });
+    window.addEventListener("resize", forget);
+    bookcase.addEventListener("pointerenter", forget);
     bookcase.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
-      const r = bookcase.getBoundingClientRect();
+      const r = rect || (rect = bookcase.getBoundingClientRect());
       glow.tx = e.clientX - r.left;
       glow.ty = e.clientY - r.top;
       if (!glow.on) { glow.on = true; glow.x = glow.tx; glow.y = glow.ty; bookcase.classList.add("lit"); }
