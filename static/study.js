@@ -84,6 +84,7 @@
   // Neither site understands half-verse marks like "7a" or "9상".
   const clean = (ref) => ref.replace(/(\d)(?:[a-c](?:[-,][a-c])?(?![a-z])|[상하])/g, "$1").trim();
 
+  frame.addEventListener("load", () => frame.parentElement.classList.remove("loading"));
   function showPassage(ref) {
     ref = clean(ref || refInput.value);
     if (!ref) return;
@@ -92,7 +93,12 @@
     if (!u) return;
     // The Korean Bible Society page has a search sidebar on its right; the pane trims it off.
     frame.parentElement.classList.toggle("bsk", site() === "bskorea");
-    if (frame.src !== u.frame) frame.src = u.frame;
+    if (frame.src !== u.frame) {
+      // The Korean Bible Society's site is far away (in Korea): say the passage is coming.
+      frame.parentElement.dataset.loading = t("Loading the passage…", "본문을 불러오는 중…");
+      frame.parentElement.classList.add("loading");
+      frame.src = u.frame;
+    }
     openLink.href = u.open;
     openLink.title = site() === "bskorea" ? t("Open on the Korean Bible Society site", "대한성서공회 사이트에서 열기") : t("Open in Bible Gateway", "Bible Gateway에서 열기");
   }

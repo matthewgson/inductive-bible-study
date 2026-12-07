@@ -1043,6 +1043,21 @@ button, .button, select, input { font: inherit; color: inherit; }
 /* bskorea.or.kr: only its text column. The page is wider than the pane by the width of its
    right-hand sidebar (search, maps, news), which then falls outside the pane. */
 .bible-view.bsk iframe { width: calc(100% / var(--bible-zoom) + 356px); }
+.bible-view.loading::after {
+  content: attr(data-loading);
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(40, 30, 20, .72);
+  color: #fff;
+  font: 12.5px var(--ui);
+  pointer-events: none;
+  animation: bible-wait .2s ease .35s both;   /* only if it takes a moment */
+}
+@keyframes bible-wait { from { opacity: 0; } to { opacity: 1; } }
 /* Bible Gateway has no dark theme; invert it so the pane matches. */
 .dark .bible-view, .dark .bible-view iframe { background: #111; }
 .dark .bible-view iframe { filter: invert(.9) hue-rotate(180deg) sepia(.2); }

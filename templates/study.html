@@ -3,6 +3,12 @@
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
 {% block title_ko %}{{ page.extra.title_ko | default(value=page.title) }} · {{ config.title }}{% endblock %}
 {% block body_class %}study{% endblock %}
+{# The Bible pane's sites: the connection (and its handshake, ~0.4 s to Korea) is made while
+   the page itself loads, not after. #}
+{% block head_extra %}
+  <link rel="preconnect" href="https://www.bskorea.or.kr">
+  <link rel="preconnect" href="https://www.biblegateway.com">
+{% endblock %}
 
 {# The book list sits in the study layout below, not over the page. #}
 {% block toc_drawer %}{% endblock %}
