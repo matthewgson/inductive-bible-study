@@ -26,7 +26,11 @@
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
-    {% block topbar_start %}{% endblock %}
+    {% block topbar_start %}
+<button type="button" class="icon-btn toc-toggle" id="toc-toggle" aria-controls="toc" aria-expanded="true" title="Show or hide the book list (B)" data-ko-title="성경 목록 보이기/숨기기 (B)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/><path d="M5.6 8.5h2M5.6 11h2M5.6 13.5h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+</button>
+    {% endblock %}
     <a class="brand" href="{{ get_url(path='/') }}">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5C13.2 7.6 9.2 7 4 7.4v16.2c5.2-.4 9.2.2 12 2.1 2.8-1.9 6.8-2.5 12-2.1V7.4c-5.2-.4-9.2.2-12 2.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5v16.2" stroke="currentColor" stroke-width="1.6"/><path d="M16 1.5v5M13.6 3.6h4.8" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span>{{ config.title }}<span class="hide-sm">:</span></span>
@@ -45,6 +49,7 @@
       <div class="account" id="account"></div>
     </div>
   </header>
+  {% block toc_drawer %}{% include "partials/toc.html" %}{% endblock %}
   {% block content %}{% endblock %}
   {% block footer %}
   <footer class="site-foot">
@@ -58,6 +63,7 @@
   </footer>
   {% endblock %}
   <script src="{{ get_url(path='core.js', cachebust=true) }}"></script>
+  <script src="{{ get_url(path='toc.js', cachebust=true) }}"></script>
   {% block scripts %}<script src="{{ get_url(path='site.js', cachebust=true) }}"></script>{% endblock %}
 </body>
 </html>

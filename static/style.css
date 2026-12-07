@@ -1514,6 +1514,22 @@ details[open] > summary .chev::before { transform: rotate(45deg); }
 .toc ol li.is-done .psg::after { content: " ✓"; color: var(--gold); font-weight: 700; }
 .toc-empty { margin: 16px 8px; color: var(--muted); }
 .toc-scrim { display: none; }
+/* Away from a study page the list slides in over the page. */
+body:not(.study) .toc {
+  position: fixed;
+  z-index: 50;
+  top: var(--topbar);
+  bottom: 0;
+  left: 0;
+  margin-left: 0;
+  visibility: hidden;
+  box-shadow: 0 0 40px rgba(0,0,0,.3);
+  transform: translateX(-105%);
+  transition: transform .28s ease, visibility 0s linear .28s;
+}
+.toc-mobile-open body:not(.study) .toc { transform: none; visibility: visible; transition: transform .28s ease; }
+.toc-mobile-open body:not(.study) .toc-scrim { display: block; position: fixed; inset: var(--topbar) 0 0; z-index: 45; background: rgba(0,0,0,.35); }
+.toc li.is-last > a { border-left-color: var(--gold); background: var(--rubric-soft); }
 
 /* ---- About ---- */
 
