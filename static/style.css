@@ -917,12 +917,14 @@ button, .button, select, input { font: inherit; color: inherit; }
   left: 0;
   top: 0;
   z-index: 8;
-  width: 1000px;
-  height: 1000px;
-  margin: -500px 0 0 -500px;
+  /* kept small: this layer is blended over the case on every frame the hand moves, and its
+     area is most of what a slower computer spends on the library's motion */
+  width: 600px;
+  height: 600px;
+  margin: -300px 0 0 -300px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255, 214, 150, .11), rgba(255, 186, 110, .045) 42%, transparent);
+  background: radial-gradient(closest-side, rgba(255, 214, 150, .13), rgba(255, 186, 110, .05) 45%, transparent);
   opacity: 0;
   transition: opacity .7s ease;
   will-change: transform, opacity;
