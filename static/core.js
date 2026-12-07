@@ -6,7 +6,7 @@
 // Data format: every value is a leaf { v, t } (value, time it was changed), so two copies
 // can be merged key by key, newest wins:
 //   { schema: 1, owner, notes: { page: { question: {v,t} } }, done: { page: {v,t} },
-//     settings: { name: {v,t} }, last: {v,t} }
+//     settings: { name: {v,t} }, last: {v,t}, marks: { page: { id: {v,t} } } }
 (() => {
   const P = window.BiblePrefs;
   const KEY = "bible-study:data";
@@ -104,6 +104,13 @@
     },
     allNotes: () => doc.notes,
     allDone: () => doc.done,
+    // Highlights in a study's message or study read: { id: {v: {c, q, pre, suf, s, col, n} | null, t} }
+    // (null once removed, so the removal syncs too).
+    marks: (page) => Object.entries(doc.marks?.[page] || {}).filter(([, l]) => l.v).map(([id, l]) => ({ id, ...l.v })),
+    setMark(page, id, v) {
+      change((d) => { ((d.marks ||= {})[page] ||= {})[id] = { v: v || null, t: now() }; }, "marks");
+    },
+    allMarks: () => doc.marks || {},
     // When a study's questions are regrouped (front matter questions_version and question_map),
     // move the reader's notes once: new "Question i" gets the notes of the old questions it was
     // made from; notes of questions that were cut are kept, joined to the nearest new question.
@@ -328,7 +335,7 @@
     account.md ||= {};
     const entry = account.md[pageDoc.key] || {};
     // No notes yet: don't create a file, but do update one that exists (notes were cleared).
-    if (!Object.keys(data.notes(pageDoc.key)).length && !entry.id) return;
+    if (!Object.keys(data.notes(pageDoc.key)).length && !data.marks(pageDoc.key).length && !entry.id) return;
     const md = pageDoc.build();
     const h = hash(md);
     if (entry.hash === h) return;

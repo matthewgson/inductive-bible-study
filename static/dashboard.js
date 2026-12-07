@@ -91,22 +91,33 @@
     const pages = new Map();   // key -> { answers, last, done }
     const days = new Set();
     const recent = [];
+    const pageOf = (page) => { let p = pages.get(page); if (!p) pages.set(page, (p = { answers: 0, notes: 0, last: 0, done: false })); return p; };
     for (const [page, qs] of Object.entries(notes)) {
       for (const [q, l] of Object.entries(qs || {})) {
         if (!filled(l)) continue;
-        const p = pages.get(page) || { answers: 0, last: 0, done: false };
-        p.answers++;
+        const p = pageOf(page);
+        // Only "Question N" notes are answers; the study's own notes count as activity.
+        if (/^Question \d+$/.test(q)) p.answers++; else p.notes++;
         p.last = Math.max(p.last, l.t || 0);
-        pages.set(page, p);
         if (l.t) { days.add(dayOf(l.t)); recent.push({ page, q, v: l.v, t: l.t }); }
+      }
+    }
+    // Highlights (and the notes on them) are reading too.
+    for (const [page, ms] of Object.entries(data.allMarks ? data.allMarks() : {})) {
+      for (const l of Object.values(ms || {})) {
+        if (!l?.v || !l.t) continue;
+        const p = pageOf(page);
+        p.notes++;
+        p.last = Math.max(p.last, l.t);
+        days.add(dayOf(l.t));
+        if (l.v.n && l.v.n.trim()) recent.push({ page, q: "Highlight", v: l.v.n, quote: l.v.q, t: l.t });
       }
     }
     for (const [page, l] of Object.entries(done || {})) {
       if (!l?.v) continue;
-      const p = pages.get(page) || { answers: 0, last: 0, done: false };
+      const p = pageOf(page);
       p.done = true;
       p.last = Math.max(p.last, l.t || 0);
-      pages.set(page, p);
       if (l.t) days.add(dayOf(l.t));
     }
     recent.sort((a, b) => b.t - a.t);
@@ -165,7 +176,7 @@
   function renderStats(act) {
     let done = 0, open = 0, answers = 0;
     for (const p of act.pages.values()) {
-      if (p.done) done++; else if (p.answers) open++;
+      if (p.done) done++; else if (p.answers || p.notes) open++;
       answers += p.answers;
     }
     // The week runs Monday to Sunday.
@@ -195,7 +206,7 @@
       for (const k of b.keys) {
         const p = act.pages.get(k);
         if (!p) continue;
-        if (p.done) done++; else if (p.answers) open++;
+        if (p.done) done++; else if (p.answers || p.notes) open++;
         last = Math.max(last, p.last);
       }
       if (done || open) rows.push({ b, done, open, last });
@@ -221,12 +232,18 @@
     $("dash-notes-empty").hidden = items.length > 0;
     list.innerHTML = items.map((r) => {
       const s = studies.get(r.page);
-      const qn = (r.q.match(/\d+/) || [""])[0];
+      const qn = (r.q.match(/^Question (\d+)$/) || [])[1];
       const where = s ? `${studyTitle(s)}` : r.page;
-      const href = s ? `${s.url}#question-${qn}` : "#";
-      const text = r.v.trim().replace(/\s+/g, " ");
+      const KIND = {
+        Opening: [t("Before you begin", "시작하며"), "#note-opening"],
+        Personal: [t("My notes", "내 노트"), "#note-personal"],
+        Highlight: [t("Highlight", "밑줄"), ""],
+      };
+      const [label, anchor] = qn ? [t(`Question ${qn}`, `질문 ${qn}`), `#question-${qn}`] : KIND[r.q] || [r.q, ""];
+      const href = s ? s.url + anchor : "#";
+      const text = (r.quote ? `“${r.quote.trim().slice(0, 60)}${r.quote.length > 60 ? "…" : ""}” — ` : "") + r.v.trim().replace(/\s+/g, " ");
       return `<li><a href="${esc(href)}">
-        <span class="dn-where"><span class="dn-study">${esc(where)}</span> · ${esc(t(`Question ${qn}`, `질문 ${qn}`))}</span>
+        <span class="dn-where"><span class="dn-study">${esc(where)}</span> · ${esc(label)}</span>
         <span class="dn-text">${esc(text.length > 170 ? text.slice(0, 168) + "…" : text)}</span>
         <span class="dn-when">${esc(ago(r.t))}</span>
       </a></li>`;

@@ -400,9 +400,43 @@
     try { data.migrateNotes(pageKey, Number(pane.dataset.qver) || 2, JSON.parse(pane.dataset.qmap)); } catch (err) { console.warn("[bible-study] notes migration:", err); }
   }
 
+  // A notes box: a lined textarea that saves itself (and syncs) as the reader writes.
+  const where = () => (sync.account ? t("saved to your Google Drive", "Google 드라이브에 저장됨") : t("saved in this browser", "이 브라우저에 저장됨"));
+  const boxes = [];
+  function makeNote(key, { label, labelKo, hint, hintKo, aria, ariaKo, rows = 3, id, cls = "" }) {
+    const box = document.createElement("div");
+    box.className = "note" + (cls ? " " + cls : "");
+    if (id) box.id = id;
+    box.innerHTML = `<label><span class="note-title"><span class="ui-en"></span><span class="ui-ko"></span></span> · <span class="where"></span></label><textarea rows="${rows}"></textarea><span class="saved" aria-live="polite"></span>`;
+    box.querySelector(".note-title .ui-en").textContent = label;
+    box.querySelector(".note-title .ui-ko").textContent = labelKo;
+    const area = box.querySelector("textarea");
+    const saved = box.querySelector(".saved");
+    area.placeholder = hint;
+    area.setAttribute("data-ko-placeholder", hintKo);
+    area.setAttribute("aria-label", aria);
+    area.setAttribute("data-ko-aria-label", ariaKo);
+    area.value = data.note(pageKey, key);
+    const grow = () => { area.style.height = "auto"; area.style.height = area.scrollHeight + 2 + "px"; };
+    let timer;
+    area.addEventListener("input", () => {
+      grow();
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        data.setNote(pageKey, key, area.value);
+        saved.textContent = t("Saved", "저장됨");
+        setTimeout(() => (saved.textContent = ""), 1200);
+        updateProgress();
+      }, 400);
+    });
+    requestAnimationFrame(grow);
+    const entry = { key, box, area, grow };
+    boxes.push(entry);
+    return entry;
+  }
+
   // A notes box at the end of each "Question N" section.
   const questions = [];
-  const where = () => (sync.account ? t("saved to your Google Drive", "Google 드라이브에 저장됨") : t("saved in this browser", "이 브라우저에 저장됨"));
   for (const h2 of document.querySelectorAll("#tab-questions h2")) {
     if (!/^Question\b/.test(h2.textContent.trim())) continue;
     let end = h2.nextElementSibling;
@@ -412,36 +446,42 @@
     const id = h2.textContent.trim();
     const qn = id.replace(/^Question\s*/, "");
     h2.innerHTML = `<span class="ui-en">${id}</span><span class="ui-ko">질문 ${qn}</span>`;
-    const box = document.createElement("div");
-    box.className = "note";
-    box.innerHTML = '<label><span class="note-title"><span class="ui-en">Your notes</span><span class="ui-ko">내 노트</span></span> · <span class="where"></span></label><textarea rows="3" placeholder="What do you observe? What does it mean? How will you respond?" data-ko-placeholder="무엇이 보입니까? 무슨 뜻입니까? 어떻게 응답하겠습니까?"></textarea><span class="saved" aria-live="polite"></span>';
-    const area = box.querySelector("textarea");
-    const saved = box.querySelector(".saved");
-    area.value = data.note(pageKey, id);
-    area.setAttribute("aria-label", "Your notes for " + id);
-    area.setAttribute("data-ko-aria-label", `질문 ${qn}에 대한 내 노트`);
-
-    const grow = () => { area.style.height = "auto"; area.style.height = area.scrollHeight + 2 + "px"; };
-    let timer;
-    area.addEventListener("input", () => {
-      grow();
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        data.setNote(pageKey, id, area.value);
-        saved.textContent = t("Saved", "저장됨");
-        setTimeout(() => (saved.textContent = ""), 1200);
-        updateProgress();
-      }, 400);
+    const { box, area, grow } = makeNote(id, {
+      label: "Your notes", labelKo: "내 노트",
+      hint: "What do you observe? What does it mean? How will you respond?", hintKo: "무엇이 보입니까? 무슨 뜻입니까? 어떻게 응답하겠습니까?",
+      aria: "Your notes for " + id, ariaKo: `질문 ${qn}에 대한 내 노트`,
     });
-
     h2.parentNode.insertBefore(box, end);
-    requestAnimationFrame(grow);
     // The question's text in each language, for the Markdown copy.
     const parts = [];
     for (let el = h2.nextElementSibling; el && el !== box; el = el.nextElementSibling) parts.push(el);
     const promptIn = (lang) => parts.map((el) => (el.matches(lang === "ko" ? ".lang-en" : ".lang-ko") ? "" : textIn(el, lang))).filter(Boolean).join("\n\n");
     questions.push({ id, qn, h2, prompt: promptIn("en"), promptKo: promptIn("ko"), area, grow });
   }
+
+  // Notes that belong to the study as a whole, not to one question: one before the questions
+  // (the introduction, background, a prayer, first impressions) and one under every tab.
+  const GENERAL = {
+    Opening: { en: "Before you begin", ko: "시작하며" },
+    Personal: { en: "My notes on this study", ko: "이 공부에 대한 내 노트" },
+  };
+  const opening = makeNote("Opening", {
+    label: GENERAL.Opening.en, labelKo: GENERAL.Opening.ko, rows: 2, id: "note-opening", cls: "note-general",
+    hint: "Notes on the introduction or background, a prayer, your first impressions of the passage…",
+    hintKo: "도입이나 배경에 대한 메모, 기도, 본문을 처음 읽은 느낌…",
+    aria: "Notes before you begin the study", ariaKo: "공부를 시작하며 적는 노트",
+  });
+  const firstQ = questions[0]?.h2;
+  const qArticle = document.getElementById("tab-questions");
+  if (firstQ) firstQ.parentNode.insertBefore(opening.box, firstQ);
+  else qArticle.prepend(opening.box);
+  const personal = makeNote("Personal", {
+    label: GENERAL.Personal.en, labelKo: GENERAL.Personal.ko, rows: 4, id: "note-personal", cls: "note-general note-personal",
+    hint: "Anything else: what struck you, how you will live it out, prayer requests, thoughts from the message…",
+    hintKo: "그 밖의 생각: 마음에 남은 것, 삶에 어떻게 적용할지, 기도 제목, 메시지를 읽고 든 생각…",
+    aria: "Your own notes on this study", ariaKo: "이 공부에 대한 내 노트",
+  });
+  pane.insertBefore(personal.box, document.querySelector(".study-pane > .finish"));
 
   const setWhere = () => document.querySelectorAll(".note .where").forEach((el) => (el.textContent = where()));
   P.localize(pane);
@@ -452,12 +492,15 @@
   // Notes changed on another device or in another tab.
   on("change", (e) => {
     if (!e.remote) return;
-    for (const q of questions) {
-      const v = data.note(pageKey, q.id);
-      if (document.activeElement !== q.area && q.area.value !== v) { q.area.value = v; q.grow(); }
+    for (const b of boxes) {
+      const v = data.note(pageKey, b.key);
+      if (document.activeElement !== b.area && b.area.value !== v) { b.area.value = v; b.grow(); }
     }
     updateProgress();
   });
+
+  // A link to a note (from the dashboard) arrives before the boxes exist: go there now.
+  if (location.hash.startsWith("#note-")) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" }));
 
   // ---- Progress ------------------------------------------------------------
 
@@ -583,11 +626,19 @@
     md += "\n_" + textIn(head.querySelector(".eyebrow"), L) + "_\n";
     const by = head.querySelector(".byline");
     if (by) md += "\n" + textIn(by, L) + "\n";
+    const general = (k) => {
+      const v = data.note(pageKey, k).trim();
+      return v ? "\n## " + GENERAL[k][L] + "\n\n" + v + "\n" : "";
+    };
+    md += general("Opening");
     for (const q of questions) {
       md += "\n## " + (L === "ko" ? "질문 " + q.qn : q.id) + "\n\n" + ((L === "ko" && q.promptKo) || q.prompt) + "\n\n";
       const v = data.note(pageKey, q.id).trim();
       md += v ? v + "\n" : (L === "ko" ? "_(노트 없음)_\n" : "_(no notes)_\n");
     }
+    md += general("Personal");
+    const hl = window.BibleMarks ? window.BibleMarks.markdown() : "";
+    if (hl) md += "\n## " + (L === "ko" ? "밑줄 친 곳" : "Highlights") + "\n\n" + hl;
     return md;
   }
   const number = (pane.dataset.number || "").padStart(2, "0");
