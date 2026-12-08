@@ -21,4 +21,4 @@ html[data-ui="ko"] .crown-hint { letter-spacing: .04em; }
 /* Hangul has no true italic; keep Korean labels upright. */
 html[data-ui="ko"] .byline,
 html[data-ui="ko"] .byline .ui-ko { font-style: normal; }
-html[data-ui="ko"] :is(.crown-hint, .crown-sub, .brand-sub, .lede, .hint, .ask, .eyebrow, .continue-meta) { font-style: normal; }
+html[data-ui="ko"] :is(.crown-hint, .brand-sub, .lede, .hint, .ask, .eyebrow, .continue-meta) { font-style: normal; }
