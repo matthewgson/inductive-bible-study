@@ -38,33 +38,68 @@
     </div>
   </section>
 
+  {# Who else wrote studies, found from the content so it stays right as books are added.
+     A study's writer is resolved as study.html does it; "~" marks a study whose source names
+     no writer. Lists are newline-joined text: this Zola's template engine has no array concat. #}
+  {% set_global sw = "" %}{% set_global sb = "" %}
+  {% set root = get_section(path="_index.md") %}
+  {% for bp in root.subsections %}{% set bk = get_section(path=bp, metadata_only=true) %}
+  {% for sp in bk.subsections %}{% set sr = get_section(path=sp) %}
+  {% for p in sr.pages %}
+    {% if p.extra.author is defined %}{% set a = p.extra.author %}{% else %}{% set a = sr.extra.author | default(value=config.extra.materials_author) %}{% endif %}
+    {% if not a %}{% set a = "~" %}{% endif %}
+    {% set_global sw = sw ~ a ~ "\n" %}
+    {% set_global sb = sb ~ a ~ "|" ~ bk.title ~ "\n" %}
+  {% endfor %}{% endfor %}{% endfor %}
+  {% set sl = sw | trim | split(pat="\n") %}
+  {% set bl = sb | trim | split(pat="\n") | unique %}
+  {% set_global rows = "" %}
+  {% for n in sl | unique %}
+    {% set_global ns = 0 %}
+    {% for x in sl %}{% if x == n %}{% set_global ns = ns + 1 %}{% endif %}{% endfor %}
+    {% if n != config.extra.materials_author and n != "~" %}
+      {% set_global books = "" %}
+      {% for x in bl %}{% set f = x | split(pat="|") %}{% if f[0] == n %}{% if books %}{% set_global books = books ~ ", " %}{% endif %}{% set_global books = books ~ f[1] %}{% endif %}{% endfor %}
+      {# sort key first: whoever wrote more studies comes first (the count is not shown) #}
+      {% set key = 100000 - ns %}{% set_global rows = rows ~ key ~ "|" ~ n ~ "|" ~ ns ~ "|" ~ books ~ "\n" %}
+    {% endif %}
+  {% endfor %}
+
+  {% for a in page.extra.authors %}
   <section class="block">
-    <h2 class="block-title"><span class="ui-en">Authors</span><span class="ui-ko">만든 사람들</span></h2>
-    <div class="authors">
-      {% for a in page.extra.authors %}
-      <article class="author">
-        {% if a.photo %}
-        <img class="portrait" src="{{ get_url(path=a.photo) }}" alt="{{ a.name }}">
-        {% else %}
-        <span class="portrait monogram" aria-hidden="true">{% for w in a.name | replace(from="Dr. ", to="") | replace(from="Msn. ", to="") | split(pat=" ") %}{% if loop.first or loop.last %}{{ w | truncate(length=1, end="") }}{% endif %}{% endfor %}</span>
+    <h2 class="block-title"><span class="ui-en">{{ a.heading }}</span><span class="ui-ko">{{ a.heading_ko }}</span></h2>
+    <article class="author">
+      {% if a.photo %}
+      <img class="portrait" src="{{ get_url(path=a.photo) }}" alt="{{ a.name }}">
+      {% else %}
+      <span class="portrait monogram" aria-hidden="true">{% for w in a.name | replace(from="Dr. ", to="") | split(pat=" ") %}{% if loop.first or loop.last %}{{ w | truncate(length=1, end="") }}{% endif %}{% endfor %}</span>
+      {% endif %}
+      <div class="author-text">
+        <p class="role"><span class="ui-en">{{ a.role }}</span><span class="ui-ko">{{ a.role_ko }}</span></p>
+        <h3>{{ a.name }}</h3>
+        {% if a.affiliation %}<p class="affil"><span class="ui-en">{{ a.affiliation }}</span><span class="ui-ko">{{ a.affiliation_ko }}</span></p>{% endif %}
+        {% if a.bio %}<div class="bio">{{ a.bio | markdown | safe }}</div>{% endif %}
+        {% if a.links %}
+        <p class="links">{% for l in a.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>{% endfor %}</p>
         {% endif %}
-        <div class="author-text">
-          <p class="role">{% if a.role_ko %}<span class="ui-en">{{ a.role }}</span><span class="ui-ko">{{ a.role_ko }}</span>{% else %}{{ a.role }}{% endif %}</p>
-          <h3>{{ a.name }}</h3>
-          {% if a.affiliation %}<p class="affil">{% if a.affiliation_ko %}<span class="ui-en">{{ a.affiliation }}</span><span class="ui-ko">{{ a.affiliation_ko }}</span>{% else %}{{ a.affiliation }}{% endif %}</p>{% endif %}
-          {% if a.bio %}
-          <div class="bio">{{ a.bio | markdown | safe }}</div>
-          {% else %}
-          <p class="bio placeholder"><span class="ui-en">A short biography will appear here.</span><span class="ui-ko">간단한 소개가 여기에 들어갑니다.</span></p>
-          {% endif %}
-          {% if a.links %}
-          <p class="links">{% for l in a.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>{% endfor %}</p>
-          {% endif %}
+      </div>
+    </article>
+    {% if a.name == config.extra.materials_author and rows %}
+    <div class="contributors">
+      {% for r in rows | trim | split(pat="\n") | sort %}{% set f = r | split(pat="|") %}
+      <article class="contributor">
+        <span class="portrait monogram" aria-hidden="true">{% for w in f[1] | split(pat=" ") %}{% if loop.first or loop.last %}{{ w | truncate(length=1, end="") }}{% endif %}{% endfor %}</span>
+        <div>
+          <p class="role"><span class="ui-en">Study questions</span><span class="ui-ko">공부 질문</span></p>
+          <h3>{{ f[1] }}</h3>
+          <p class="affil">{{ f[3] }}</p>
         </div>
       </article>
       {% endfor %}
     </div>
+    {% endif %}
   </section>
+  {% endfor %}
 
   <section class="block credits">
     <h2 class="block-title"><span class="ui-en">Credits</span><span class="ui-ko">출처</span></h2>

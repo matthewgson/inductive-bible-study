@@ -1047,7 +1047,7 @@ button, .button, select, input { font: inherit; color: inherit; }
 .meta .dot { margin: 0 6px; }
 .meta a.ref { text-decoration: none; }
 .byline { margin: 4px 0 0; font: italic 400 15px/1.4 var(--display); color: var(--muted); letter-spacing: .01em; }
-.byline .byline-name { font-style: normal; font-variant: small-caps; letter-spacing: .04em; color: var(--ink, inherit); }
+.byline .byline-name { font-style: normal; font-variant: small-caps; letter-spacing: .04em; color: var(--ink); }
 .page-head .byline { margin-top: 6px; }
 .prose .message-byline { margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: .82em; }
 .study-progress { margin: 14px 0 0; }
@@ -1521,7 +1521,7 @@ body:not(.study) .toc {
   display: grid;
   grid-template-columns: 112px 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: center;
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1544,6 +1544,22 @@ body:not(.study) .toc {
 .author .bio p { margin: 0 0 .6em; }
 .author .bio.placeholder { color: var(--muted); font-style: italic; }
 .author .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 0; font: 14px var(--ui); }
+/* contributors: smaller cards under the author's */
+.contributors { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.contributor {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.contributor .portrait { width: 60px; height: 60px; font-size: 21px; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line); }
+.contributor .role { margin: 0; font: 600 10px var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.contributor h3 { margin: 1px 0 0; font: 500 21px/1.2 var(--display); }
+.contributor .affil { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 .credits p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .credits p + p { margin-top: 12px; }
 

@@ -3,8 +3,9 @@ title = "About"
 template = "about.html"
 in_search_index = false
 
-# The people behind the site. Fill in `bio` (Markdown is fine), `photo` (a path under
-# static/, e.g. "img/mark-yang.jpg") and `links` when ready; empty fields show a placeholder.
+# The people behind the site, each under its own heading. `photo` (a path under static/,
+# e.g. "img/mark-yang.jpg"), `bio` (Markdown) and `links` are optional: left empty, nothing shows.
+# Others who wrote studies are shown, smaller, under the author (found from the content).
 
 [extra]
 # The introduction in Korean (the English is the body below).
@@ -15,19 +16,22 @@ intro_ko = """
 """
 
 [[extra.authors]]
+heading = "Author"
+heading_ko = "저자"
 name = "Dr. Mark Yang"
-role = "Study material"
-role_ko = "공부 자료"
-affiliation = "University Bible Fellowship (UBF)"
-affiliation_ko = "대학생성경읽기선교회 (UBF)"
+role = "Study questions & messages"
+role_ko = "공부 질문 · 메시지"
+affiliation = ""
 photo = ""
 bio = ""
 links = []
 
 [[extra.authors]]
+heading = "Editor"
+heading_ko = "편집"
 name = "Dr. Matthew G. Son"
-role = "Editor & developer"
-role_ko = "편집 · 개발"
+role = "Editor, developer & maintainer"
+role_ko = "편집 · 개발 · 관리"
 affiliation = ""
 photo = ""
 bio = ""
